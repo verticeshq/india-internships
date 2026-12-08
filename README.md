@@ -2,247 +2,647 @@
 
 # Internships in India
 
-Browse internships and co-ops for students and recent graduates.
+Internships and co-ops for students and recent graduates.
 
-**225 openings in the latest refresh** · Updates every hour
+![Openings](https://img.shields.io/badge/Openings-225-2563eb) ![New in 24h](https://img.shields.io/badge/New_in_24h-31-16a34a) ![Companies](https://img.shields.io/badge/Companies-136-7c3aed) ![Updated](https://img.shields.io/badge/Updated-hourly-475569)
 
 [Browse the job board](https://verticeshq.github.io/india-internships/) · [Explore on Vertices](https://www.verticeshq.com/internship-jobs?utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) · [Connect your AI](https://www.verticeshq.com/agent?utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme#connect)
 
 **More boards** · [India entry-level](https://github.com/verticeshq/india-entry-level-jobs) · [US internships](https://github.com/verticeshq/us-internships) · [US new-grad](https://github.com/verticeshq/us-new-grad-jobs)
 
-## Latest listings
+## Top hiring companies
 
-| Job title | Company | Location | Date | Open |
-| --- | --- | --- | ---: | :---: |
-| **Intern** | TriNet USA, Inc. | Hyderabad | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1031429576&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern** | TriNet USA, Inc. | Hyderabad | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2825121063&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - SW** | Silicon Labs | Hyderabad | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3173345879&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR Intern** | atica | Pune | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3980806008&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Application Intern** | Analog Devices, Inc. | Bengaluru | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4726447105&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern** | TriNet USA, Inc. | Hyderabad | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6143985699&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern** | TriNet USA, Inc. | Hyderabad | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6177745561&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - QA Engineer** | Scopely | Bengaluru | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6469109891&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR Trainee** | Sid&#39;s Farm | Telangana | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8847060698&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice TSE** | Alcon | Delhi | 8 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9863773015&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern** | TriNet USA, Inc. | Hyderabad | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1008054991&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Software Engineer Intern** | TraceLink, Inc | Pune | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1118668929&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Talent Acquisition Intern** | Sigmoid (India) | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1386207152&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern** | hpe | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1521159084&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Scrum Master Intern** | FINACPLUS GLOBAL SERVICES PVT LTD | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2524336768&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **SDE Internship (Next Js)** | PGAGI | India | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2666070224&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Social Media &amp; Editorial Intern** | AMPM Network | Mumbai | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2705569570&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Fullstack Intern (AI/ML &amp; React.js)** | PGAGI | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3140304164&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Third Party Risk Intern** | Crowe | Hyderabad | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3480722883&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Technical Data Analyst Intern** | Airbus India Private Limited | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3986594033&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern-Project Coordinator, Technical Operations** | Arete Incident Response | Hyderabad | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4460448109&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice - Design Control** | Alcon | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5299484579&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice Research Analyst** | FactSet | Hyderabad | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5962694922&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern- DevOps Developer** | coditude | Pune | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6181389925&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice - Retail Ops** | Target | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6375742188&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **QA Intern** | Primetrace Technologies | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7119941609&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Game Design (Slot)** | Scopely | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7322190491&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Marketing Intern** | Mellow Vault | Noida | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8037196573&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Software Engineer Intern** | TraceLink, Inc | Pune | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8084292018&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Clinical Scientist** | Nference | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8580034423&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice - Technology** | Target | Bengaluru | 7 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8955509342&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Retrofit Solutions Associate Engineer - Intern** | Airbus India Private Limited | Bengaluru | 6 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7003143440&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - FIX Onboarding Electronic Trading Engineer** | BestEx Research | Bengaluru | 5 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7023425797&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Sales Trainee** | Sid&#39;s Farm | Mumbai | 5 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7671835307&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Digital Marketing Intern** | Maskoid Technologies | Vadodara | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1090529419&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Azure Administrator Apprentice** | Crowe | Hyderabad | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2164163202&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice** | Bank of America | Gandhinagar | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2223248106&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Legal Intern** | Netradyne | Bengaluru | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2758128823&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice** | Bank of America | Mumbai | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3347922058&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Cloud Platform Engineer Intern (India)** | SambaNova Systems | Bengaluru | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4068360043&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice** | Bank of America | Gandhinagar | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4320047077&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Document Review Services** | Arete Incident Response | Hyderabad | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5218126871&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **QA Intern** | Blue Machines AI | Bengaluru | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5480832628&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern-HR** | THF | Gurugram | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6420886804&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Sales Trainee** | Sid&#39;s Farm | Telangana | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7731296006&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Revenue Associate Intern** | atica | Pune | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8353745405&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **EIC Intern** | Cushman &amp; Wakefield | Gurugram | 4 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9684517755&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Social Media** | DHL Global Forwarding Freight Shared Services (India) LLP | Mumbai | 3 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3533834740&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Intern (Supply Chain)** | Nutrabay | Gurugram | 3 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4451742631&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **AI Research Intern** | Proofpoint | Hyderabad | 3 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4483087555&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+1. **Integra Magna** · 7 openings
+2. **Cushman &amp; Wakefield** · 6 openings
+3. **hsquare** · 5 openings
+4. **Sid&#39;s Farm** · 5 openings
+5. **Thales** · 5 openings
+6. **TriNet USA, Inc.** · 5 openings
+7. **Airbus India Private Limited** · 4 openings
+8. **Humppl** · 4 openings
+9. **THF** · 4 openings
+10. **Walter P Moore** · 4 openings
 
-## Older listings
+## Browse by category
 
-| Job title | Company | Location | Date | Open |
-| --- | --- | --- | ---: | :---: |
-| **Product Intern** | Nutrabay | Gurugram | 3 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8894823781&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **IS Campus Internship 2027** | Dow Chemical International Pvt Ltd | Navi Mumbai | 3 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9164185575&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Audio Designer - Intern** | Zynga Early Careers | Bengaluru | 3 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9550905515&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Software Development Engineer- Intern** | Greenland Investment Management | Mumbai | 3 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9906368401&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Design Intern** | Webito Infotech | Surat | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1026258321&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Accounting Apprentice (4PM to 1AM IST Shift)** | Glean | Bengaluru | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1060836058&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Strategy Intern ( Gyan TV )** | Lokal App | Bengaluru | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1357848166&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **CVAT Annotation Intern** | Origin | Bengaluru | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1584751840&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Sales Intern** | Versatile.club | India | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2790840731&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **EIC Intern** | Cushman &amp; Wakefield | Gurugram | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3435420146&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Due Diligence Intern** | Vcheck | Pune | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8657402749&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Marketing Executive Intern** | AlgoShack | Bengaluru | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8688454429&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **EIC - Intern** | Cushman &amp; Wakefield | India | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9034509105&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern- Product Design** | Innovaccer Analytics | Noida | 2 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9234141260&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **EIC Apprentice** | Cushman &amp; Wakefield | Gurugram | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1105201353&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Talent Acquisition Intern** | Paytm | Gurugram | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1338605496&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Recruitment Intern** | iTeach | Pune | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2241701215&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **AI Product Management Intern** | ClickPost | Bengaluru | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2317315554&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Legal** | Nutrabay | Delhi | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3227126806&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Full Stack Developer Intern** | Richpanel | Bengaluru | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3615680352&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - People and Culture** | Kidvento Education and Research | Bengaluru | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4446550875&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Growth Partner intern** | Reelo | Ahmedabad | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6115831443&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Technical Artist Intern** | Zynga Early Careers | Bengaluru | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6672201110&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Internal Audit Intern** | DTCC | Hyderabad | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6768949497&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern-Finance-Shabad** | Sid&#39;s Farm | Telangana | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8807657425&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **DIGITAL MARKETING INTERN** | Votiko Solutions PVT LTD | Surat | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8931337801&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **EIC Apprentice** | Cushman &amp; Wakefield | Mumbai | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9398834136&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Software Engineer, Intern** | Wayground | Bengaluru | 1 Dec 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9621460746&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Legal Intern** | Versatile.club | India | 30 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1083676638&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Graphic Design Intern** | Integra Magna | India | 30 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1140052233&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Co-op/Apprentice (Non-Tech)** | Medtronic | Mumbai | 30 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4428004786&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Graphic Design Intern** | Integra Magna | India | 30 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5106333558&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **B2B Logistics Operations Intern** | Snitch Apparels Pvt. Ltd. | Bengaluru | 30 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6273096217&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Unpaid Intern / Volunteer - Lead, Monitoring, Evaluation &amp; Learning (MEL)** | Proximity Works | Mumbai | 29 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2910358994&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern- Programme** | THF | Jaipur | 28 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1027747915&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern- Influencer Marketing- Morocco** | Amber Student | India | 28 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3339221604&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Company Secretary Management Trainee (Intern)** | Unbox Robotics | Pune | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3006458148&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Security Consultant Intern** | CloudSEK | Bengaluru | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3504063226&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Community &amp; Event Management Intern** | hsquare | Jaipur | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4427266851&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Social Media and Content Intern** | Integra Magna | India | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5243873110&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Development Intern (Creative/Design Studio)** | Integra Magna | India | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5883335331&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Specialist - Intern** | CloudSEK | Bengaluru | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6023525588&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Talent Acquisition Intern** | SERP Forge | India | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7526241869&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Analyst Intern** | Blitz | Bengaluru | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8802720535&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice Trainee, Engineering** | Valmet | Chennai | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8965888918&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Customer Threat Advisor - Intern (Offensive)** | CloudSEK | Bengaluru | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9787258264&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Customer Support Intern** | Amber Student | India | 27 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9893421880&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - People Partner** | Zeta | Bengaluru | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1069577595&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Social Media Intern** | Flix | Gurugram | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1099808791&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Talent Acquisition Internship** | Paytm | Gurugram | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2486577694&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Software Engineer (UI) - Winter Intern** | Rubrik | Bengaluru | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2899809834&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Content - Intern** | Groww | Bengaluru | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3227848062&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Finance Intern - Collections** | DNV | Pune | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7523999679&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Internship - Flight Physics** | Airbus India Private Limited | Bengaluru | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8749887418&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **3D Environment Internship** | Lakshya Digital | Gurugram / Pune / Bengaluru | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8913110053&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern, Product Designer** | Toddle | Bengaluru | 26 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9195538612&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Development Intern (Creative/Design Studio)** | Integra Magna | India | 25 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1129026824&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **FinOps Intern** | reward360 | Bengaluru | 25 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1728096637&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Executive Assistant Intern** | HERMES MAROQUINERIE-SELLERIE (HMS) | Mumbai | 25 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5569366448&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Talent Acquisition Intern- Product hiring** | Paytm | Noida | 25 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5636381049&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Associate- Customer Success - Intern** | Dozee | Mumbai | 25 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5652242061&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern-HR** | THF | Ranchi | 25 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6496699926&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **EIC Intern** | Cushman &amp; Wakefield | Gurugram | 25 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6911242389&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Graphics Design Intern** | Garrett | Madurai | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1363144480&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **B2B Lead Generation Executive / Intern** | AlgoShack | Bengaluru | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2617591276&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Marketing Trainee - BTL Team - Pune- Off Campus** | Sid&#39;s Farm | Telangana | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3519547172&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **AI Intern** | E2M Solutions | Ahmedabad | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3812049564&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Brand/ Communication - Intern** | Niyo | Bengaluru | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5811201720&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Sales Development Representative Intern (Sales &amp; Growth)** | Xoxoday | Bengaluru | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6173733066&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Finance Trainee** | CloudThat | Bengaluru | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7350358620&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Software Sales Intern** | Zethic Technologies | Bengaluru | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7636457009&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **SDR US - Intern** | ClickPost | Bengaluru | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8657935046&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Development Intern** | Zentrix Technologies | Noida | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8868611778&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Doom Scroller Intern** | Emergent Labs | Bengaluru | 24 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9058720904&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Digital Marketing &amp; SEO Intern** | wingify | India | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1042568337&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern/Co Op/Student** | Enerpac Tool Group Corporation | Bengaluru | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1054746796&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Development Intern** | Walter P Moore | Pune | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1816232730&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern: Influencer Marketing** | ketto | Mumbai | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1877319962&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Research Intern – GNSS &amp; Navigation Systems** | newspace | Bengaluru | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2347794610&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Robotics and Computer Vision** | newspace | Bengaluru | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4429806850&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **US Tax Apprentice ( 1120 )** | Kaufman Rossin | Bengaluru | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5531230380&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Development Intern** | Qevn | India | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6223025851&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **DevOps Intern** | vtech | Ahmedabad / Noida / Vadodara / Gujarat | 23 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9282990834&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Sales Intern** | Othor AI | India | 21 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1922187150&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Motion Design Intern** | Team Pumpkin | Noida | 21 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5425958642&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Sales Intern** | CredX | Hyderabad | 21 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7846750436&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Order Book Executive Intern (Returnship Program)** | sisainfosec | Bengaluru | 20 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1035378082&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Talent Acquisition Intern** | Lumoslogic | India | 20 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1128909065&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern-HR** | THF | Dehradun | 20 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3806357939&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Marketing Intern** | Vroutes HR | Hyderabad | 20 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5059383909&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Project management intern** | Gaura Nitai Technologies | Bengaluru | 20 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7920905149&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Associate- Customer Success - Intern** | Dozee | Lucknow | 20 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9976240125&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Inventor Apprentice** | Jord International | Vadodara | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1007001441&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Jr. MERN Developer Intern (React Native)** | Zirodigital | Pune | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1035574816&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Inside Sales Intern** | Fresh Prints | Hyderabad | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1103327948&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Marketing Intern** | Heads Up For Tails | Indore / Nagpur | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1117999650&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Content writer Intern** | Bondscanner | Bengaluru | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2290275605&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Social Media Intern** | CyberAlpha Consulting LLP | Noida | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5117947161&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Springboard Internship - Creative 2D** | Landor | Delhi | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5521245504&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Development Intern** | Integra Magna | India | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5791018781&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR internship** | jk | Srvanampatti | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6100896516&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Electrical Intern – MEP** | Walter P Moore | Pune | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6169358975&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Business Development** | Team Pumpkin | Noida | 19 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8671412829&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Research Intern** | ConveGenius | Uttar Pradesh | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2372176938&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Devops Intern** | enveu | Noida | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2978324648&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice- Talent Acquisition Operations** | Innovaccer Analytics | Noida | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5071588053&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Management Intern – AI &amp; Analytics** | G-P | India | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5300836491&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Business Operations Apprentice** | Crowe | Hyderabad | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5554973572&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Marketing and Growth Intern** | ConveGenius | Uttar Pradesh | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6078089678&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice - Clinical Informatics** | Innovaccer Analytics | Noida | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6977970658&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Technical Modeler Intern - Structural** | Walter P Moore | Pune | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7013260027&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR Intern** | MAQ Software | Mumbai | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7278716247&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Engineering Intern - Diagnostics** | Walter P Moore | Pune | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7766993296&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Wellness &amp; Events** | Loop | Mumbai / Pune | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7950390709&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Marketing Internship** | Humppl | India | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9482752548&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Software Craftsperson Intern** | Incubyte | India | 18 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9702868149&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Video &amp; Graphic Design Intern** | Zirodigital | Hyderabad | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1076370888&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Talent Acquisition Intern** | QAD, Inc. | Pune | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2086575091&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Sales &amp; Marketing Intern** | Zirodigital | Hyderabad | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2263028193&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern (R-20146)** | Dun &amp; Bradstreet | Mumbai | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2677613258&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice - Finance Shared Services** | QAD, Inc. | Mumbai | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3537214886&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Springboard Internship - Client Services** | Landor | Delhi | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4213198400&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Catalog/MIS** | Caterpillar | Ahmedabad | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5591338622&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Springboard Internship - Architecture** | Landor | Mumbai | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7649903480&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product marketing Intern** | Bondscanner | Bengaluru | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8564786874&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Forward Engineer Intern** | Zirodigital | Kochi | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9140200254&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Community Manager Intern (Skool + Discord)** | PGAGI | India | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9395171333&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Growth Marketing Intern** | Refyne | Bengaluru | 17 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9608310665&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Recruitment Coordinator - Intern (6 Months)** | BitGo | India | 16 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1007002927&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR and Marketing Intern** | Integra Magna | India | 16 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1154971344&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Trainee - SEO** | Amura | Pune | 16 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1281179589&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Trainee - Social Media** | Amura | Pune | 16 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1836697088&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Maintenance Engineering &amp; Services** | Airbus India Private Limited | Bengaluru | 16 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3083525744&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Graphic Design Intern** | Moshi Moshi | Bengaluru | 16 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5125643764&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Content Writer- Intern** | ketto | Mumbai | 16 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5789854154&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **SOC Technical Project Lead Intern** | Cyber Toddler | India | 16 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7155010991&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Data Intern \| Bidadi** | GODESI MANDI | Bidadi | 14 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1063622448&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Content Writing Intern** | MotionGility | Indore | 14 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1124553630&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Video Editing Intern** | MotionGility | Indore | 14 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4915415860&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Social Media Marketing Internship** | Humppl | India | 14 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6344160439&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Fundraising &amp; Investor Relations Internship** | Humppl | India | 14 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7356637393&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR Intern** | 66degrees | Pune | 13 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1762428100&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Social Media Intern** | Dino Ventures | Bengaluru | 13 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3038966595&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **PR and Communications Intern** | Bondscanner | Bengaluru | 13 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3501286744&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Social Media Intern** | Swiggy | Mumbai | 13 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4292947497&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR Intern** | Team Pumpkin | Noida | 13 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5096878644&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Research Intern-2027 (Jan Batch) - Ahmedabad** | CloudThat | Ahmedabad | 13 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6189249394&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **3D Animation Internship (Gurgaon)** | Lakshya Digital | Gurugram | 13 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8439438401&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Content Marketer: US Go-To-Market (Intern to Full Time)** | Jinn AI | India | 13 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=9567782858&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Finance Intern** | LambdaTest | Noida | 12 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1095165799&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Full-Stack Software Engineering Intern** | enveu | Noida | 12 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2166342680&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Talent Acquisition Intern** | Hadron GBS | Pune | 12 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4555695856&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Apprentice - Engineer** | QAD, Inc. | Mumbai | 12 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5779907690&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR Intern** | TANDEMLOOP TECHNOLOGIES PRIVATE ... | Bengaluru | 12 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6111073402&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Operations Intern** | Techlyticaly | Delhi | 12 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=6330493365&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Pre Sales Intern** | meragi | Bengaluru | 11 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1468798257&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Finance Intern** | SEL | Bengaluru | 11 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2762513122&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Marketing Intern – School Outreach &amp; Lead Generation** | Kidvento Education and Research | Bengaluru | 11 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3306330598&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Content Writer- Intern** | ketto | Mumbai | 11 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8912919495&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Community &amp; Event Management Intern** | hsquare | Mormugao | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1030988500&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Embedded Software Intern** | Thales | Bengaluru | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1057329937&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Architect Intern** | acenzo | Delhi | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1136088246&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Mechanical Intern** | Thales | Bengaluru | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1895353351&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Co-op/Apprentice (Non-Tech)** | Medtronic | Delhi | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=2936799692&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Intern - Data &amp; AI** | M2P | Chennai | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=3614329997&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Community Intern** | hsquare | Pune | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4093016675&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Sales and Marketing Internship** | Humppl | India | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4521830380&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Software Intern** | Thales | Bengaluru | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=4705986924&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Community &amp; Event Management Intern** | hsquare | Ahmedabad | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5036285032&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Community &amp; Event Management Intern** | hsquare | Surat | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5483704953&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Hardware Intern** | Thales | Bengaluru | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=5690005864&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **TechPub Intern** | Thales | Bengaluru | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=7178550225&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **HR Recruiter Intern** | p99soft | Loni | 10 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8400678551&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Product Growth &amp; Community - Intern** | Niyo | Bengaluru | 9 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1009103381&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
-| **Events Marketing Intern** | Xoxoday | Bengaluru | 9 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8139402797&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+**Engineering - Software** 31 · **Marketing and Communications** 31 · **Human Resources and Recruitment** 26 · **Sales and Business Growth** 12 · **Finance and Investment** 9 · **Art and Creative** 7 · **Business Development** 7 · **Design (UI/UX/Graphic)** 7 · **Other / General** 7 · **Administrative and Office Support** 6 · **Customer Support and Success** 5 · **Engineering (General)** 5 · **Product Management** 5 · **Content and Copywriting** 4 · **Healthcare - Non-Clinical** 4 · **Legal, Risk and Compliance** 4 · **Project and Program Management** 4 · **Accounting and Auditing** 3 · **Consulting** 3 · **Engineering - Mechanical** 3 · **Legal risk and compliance** 3 · **Quality Assurance and Testing** 3 · **Architecture and Interior Design** 2 · **Data and Analytics** 2 · **Education and Training** 2 · **Engineering - Hardware** 2 · **Information Technology** 2 · **Marketing** 2 · **sales** 2 · **Security (IT/Physical)** 2 · **business analyst** 1 · **community management** 1 · **Cybersecurity** 1 · **Data Annotation** 1 · **Engineering - Electrical** 1 · **engineering design** 1 · **finance** 1 · **Finance** 1 · **game design** 1 · **Healthcare - Clinical** 1 · **Human Resources** 1 · **marketing** 1 · **Product Design** 1 · **product management** 1 · **Real Estate** 1 · **Recruitment** 1 · **Sales** 1 · **Supply Chain, Logistics and Procurement** 1 · **Other** 2
 
-<!-- Pages build: 6a21ed516440504c95e6064be37ee26677372fe9859666be30e3b3db2e61f309 -->
+<details open>
+<summary><h3>Engineering - Software (31)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| TraceLink, Inc | **Software Engineer Intern** | Pune | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1118668929&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| PGAGI | **SDE Internship (Next Js)** | India | 🏠 Remote | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2666070224&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| PGAGI | **Fullstack Intern (AI/ML &amp; React.js)** | Bengaluru | 🏠 Remote | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3140304164&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Airbus India Private Limited | **Technical Data Analyst Intern** | Bengaluru | 🔀 Hybrid | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3986594033&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Alcon | **Apprentice - Design Control** | Bengaluru | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5299484579&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| coditude | **Intern- DevOps Developer** | Pune | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6181389925&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Target | **Apprentice - Retail Ops** | Bengaluru | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6375742188&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| TraceLink, Inc | **Software Engineer Intern** | Pune | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8084292018&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Target | **Apprentice - Technology** | Bengaluru | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8955509342&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| BestEx Research | **Intern - FIX Onboarding Electronic Trading Engineer** | Bengaluru | 🏢 On-site | 5 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7023425797&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| SambaNova Systems | **Cloud Platform Engineer Intern (India)** | Bengaluru | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4068360043&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Proofpoint | **AI Research Intern** | Hyderabad | — | 3 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4483087555&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Greenland Investment Management | **Software Development Engineer- Intern** | Mumbai | — | 3 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9906368401&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Richpanel | **Full Stack Developer Intern** | Bengaluru | 🏢 On-site | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3615680352&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Zynga Early Careers | **Technical Artist Intern** | Bengaluru | — | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6672201110&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Wayground | **Software Engineer, Intern** | Bengaluru | 🏢 On-site | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9621460746&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Rubrik | **Software Engineer (UI) - Winter Intern** | Bengaluru | 🏢 On-site | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2899809834&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Airbus India Private Limited | **Internship - Flight Physics** | Bengaluru | 🔀 Hybrid | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8749887418&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| E2M Solutions | **AI Intern** | Ahmedabad | 🏢 On-site | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3812049564&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| newspace | **Intern - Robotics and Computer Vision** | Bengaluru | — | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4429806850&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| vtech | **DevOps Intern** | Ahmedabad / Noida +2 more | — | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9282990834&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Zirodigital | **Jr. MERN Developer Intern (React Native)** | Pune | 🏢 On-site | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1035574816&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| enveu | **Devops Intern** | Noida | — | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2978324648&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Walter P Moore | **Technical Modeler Intern - Structural** | Pune | — | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7013260027&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Incubyte | **Software Craftsperson Intern** | India | 🏠 Remote | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9702868149&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Zirodigital | **Forward Engineer Intern** | Kochi | 🏢 On-site | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9140200254&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| CloudThat | **Research Intern-2027 (Jan Batch) - Ahmedabad** | Ahmedabad | 🏢 On-site | 13 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6189249394&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| enveu | **Full-Stack Software Engineering Intern** | Noida | 🏢 On-site | 12 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2166342680&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| QAD, Inc. | **Apprentice - Engineer** | Mumbai | 🏢 On-site | 12 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5779907690&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Thales | **Embedded Software Intern** | Bengaluru | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1057329937&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Thales | **Software Intern** | Bengaluru | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4705986924&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details open>
+<summary><h3>Marketing and Communications (31)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Mellow Vault | **Marketing Intern** | Noida | 🏢 On-site | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8037196573&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Maskoid Technologies | **Digital Marketing Intern** | Vadodara | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1090529419&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| DHL Global Forwarding Freight Shared Services (India) LLP | **Intern - Social Media** | Mumbai | — | 3 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3533834740&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Reelo | **Growth Partner intern** | Ahmedabad | 🏢 On-site | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6115831443&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Votiko Solutions PVT LTD | **DIGITAL MARKETING INTERN** | Surat | 🏢 On-site | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8931337801&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Amber Student | **Intern- Influencer Marketing- Morocco** | India | — | 28 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3339221604&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Integra Magna | **Social Media and Content Intern** | India | 🏠 Remote | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5243873110&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Flix | **Social Media Intern** | Gurugram | 🔀 Hybrid | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1099808791&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Groww | **Content - Intern** | Bengaluru | — | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3227848062&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| wingify | **Digital Marketing &amp; SEO Intern** | India | — | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1042568337&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| ketto | **Intern: Influencer Marketing** | Mumbai | — | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1877319962&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Vroutes HR | **Marketing Intern** | Hyderabad | — | 20 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5059383909&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Heads Up For Tails | **Marketing Intern** | Indore / Nagpur | 🏢 On-site | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1117999650&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Bondscanner | **Content writer Intern** | Bengaluru | 🏢 On-site | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2290275605&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| CyberAlpha Consulting LLP | **Social Media Intern** | Noida | 🏢 On-site | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5117947161&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| ConveGenius | **Marketing and Growth Intern** | Uttar Pradesh | 🔀 Hybrid | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6078089678&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Loop | **Intern - Wellness &amp; Events** | Mumbai / Pune | — | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7950390709&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Humppl | **Product Marketing Internship** | India | 🏠 Remote | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9482752548&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Bondscanner | **Product marketing Intern** | Bengaluru | 🏢 On-site | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8564786874&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| PGAGI | **Community Manager Intern (Skool + Discord)** | India | 🏠 Remote | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9395171333&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Refyne | **Growth Marketing Intern** | Bengaluru | — | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9608310665&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Amura | **Trainee - SEO** | Pune | 🏢 On-site | 16 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1281179589&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Amura | **Trainee - Social Media** | Pune | 🏢 On-site | 16 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1836697088&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Humppl | **Social Media Marketing Internship** | India | 🏠 Remote | 14 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6344160439&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Dino Ventures | **Social Media Intern** | Bengaluru | 🏢 On-site | 13 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3038966595&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Bondscanner | **PR and Communications Intern** | Bengaluru | 🏢 On-site | 13 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3501286744&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Swiggy | **Social Media Intern** | Mumbai | — | 13 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4292947497&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Jinn AI | **Content Marketer: US Go-To-Market (Intern to Full Time)** | India | 🏠 Remote | 13 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9567782858&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Kidvento Education and Research | **Marketing Intern – School Outreach &amp; Lead Generation** | Bengaluru | — | 11 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3306330598&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Niyo | **Product Growth &amp; Community - Intern** | Bengaluru | — | 9 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1009103381&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Xoxoday | **Events Marketing Intern** | Bengaluru | — | 9 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8139402797&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details open>
+<summary><h3>Human Resources and Recruitment (26)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| TriNet USA, Inc. | **Intern** | Hyderabad | 🏢 On-site | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1031429576&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| TriNet USA, Inc. | **Intern** | Hyderabad | 🏢 On-site | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2825121063&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| TriNet USA, Inc. | **Intern** | Hyderabad | 🏢 On-site | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6177745561&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Sid&#39;s Farm | **HR Trainee** | Telangana | 🏢 On-site | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8847060698&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Sigmoid (India) | **Talent Acquisition Intern** | Bengaluru | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1386207152&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| THF | **Intern-HR** | Gurugram | 🏢 On-site | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6420886804&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Paytm | **Talent Acquisition Intern** | Gurugram | 🏢 On-site | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1338605496&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Kidvento Education and Research | **Intern - People and Culture** | Bengaluru | 🏢 On-site | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4446550875&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| SERP Forge | **Talent Acquisition Intern** | India | 🏠 Remote | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7526241869&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Zeta | **Intern - People Partner** | Bengaluru | 🏢 On-site | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1069577595&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Paytm | **Talent Acquisition Internship** | Gurugram | 🔀 Hybrid | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2486577694&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Paytm | **Talent Acquisition Intern- Product hiring** | Noida | 🏢 On-site | 25 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5636381049&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| THF | **Intern-HR** | Ranchi | — | 25 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6496699926&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Lumoslogic | **Talent Acquisition Intern** | India | 🏠 Remote | 20 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1128909065&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| THF | **Intern-HR** | Dehradun | — | 20 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3806357939&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| jk | **HR internship** | Srvanampatti | 🏢 On-site | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6100896516&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Innovaccer Analytics | **Apprentice- Talent Acquisition Operations** | Noida | — | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5071588053&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| MAQ Software | **HR Intern** | Mumbai | 🏢 On-site | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7278716247&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| QAD, Inc. | **Talent Acquisition Intern** | Pune | 🔀 Hybrid | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2086575091&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| BitGo | **Recruitment Coordinator - Intern (6 Months)** | India | — | 16 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1007002927&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Integra Magna | **HR and Marketing Intern** | India | 🏠 Remote | 16 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1154971344&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| 66degrees | **HR Intern** | Pune | 🏢 On-site | 13 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1762428100&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Team Pumpkin | **HR Intern** | Noida | — | 13 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5096878644&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Hadron GBS | **Talent Acquisition Intern** | Pune | 🏢 On-site | 12 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4555695856&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| TANDEMLOOP TECHNOLOGIES PRIVATE ... | **HR Intern** | Bengaluru | — | 12 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6111073402&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| p99soft | **HR Recruiter Intern** | Loni | 🏢 On-site | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8400678551&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details open>
+<summary><h3>Sales and Business Growth (12)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Alcon | **Apprentice TSE** | Delhi | 🏢 On-site | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9863773015&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Sid&#39;s Farm | **Sales Trainee** | Mumbai | 🏢 On-site | 5 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7671835307&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Versatile.club | **Sales Intern** | India | 🏠 Remote | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2790840731&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| AlgoShack | **B2B Lead Generation Executive / Intern** | Bengaluru | — | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2617591276&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Xoxoday | **Sales Development Representative Intern (Sales &amp; Growth)** | Bengaluru | — | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6173733066&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Zethic Technologies | **Software Sales Intern** | Bengaluru | 🏢 On-site | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7636457009&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Zentrix Technologies | **Business Development Intern** | Noida | 🏢 On-site | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8868611778&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Othor AI | **Sales Intern** | India | 🏠 Remote | 21 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1922187150&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| CredX | **Sales Intern** | Hyderabad | 🏢 On-site | 21 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7846750436&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Zirodigital | **Sales &amp; Marketing Intern** | Hyderabad | 🏢 On-site | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2263028193&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| meragi | **Pre Sales Intern** | Bengaluru | — | 11 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1468798257&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Humppl | **Sales and Marketing Internship** | India | 🏠 Remote | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4521830380&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details open>
+<summary><h3>Finance and Investment (9)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| FactSet | **Apprentice Research Analyst** | Hyderabad | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5962694922&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Bank of America | **Apprentice** | Gandhinagar | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2223248106&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Bank of America | **Apprentice** | Gandhinagar | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4320047077&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| DTCC | **Internal Audit Intern** | Hyderabad | — | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6768949497&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Sid&#39;s Farm | **Intern-Finance-Shabad** | Telangana | — | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8807657425&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Cushman &amp; Wakefield | **EIC Intern** | Gurugram | — | 25 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6911242389&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| QAD, Inc. | **Apprentice - Finance Shared Services** | Mumbai | 🏠 Remote | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3537214886&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Humppl | **Fundraising &amp; Investor Relations Internship** | India | 🏠 Remote | 14 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7356637393&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| LambdaTest | **Finance Intern** | Noida | 🏢 On-site | 12 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1095165799&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details open>
+<summary><h3>Art and Creative (7)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Zynga Early Careers | **Audio Designer - Intern** | Bengaluru | — | 3 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9550905515&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Lakshya Digital | **3D Environment Internship** | Gurugram / Pune +1 more | 🏢 On-site | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8913110053&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Garrett | **Graphics Design Intern** | Madurai | 🔀 Hybrid | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1363144480&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Emergent Labs | **Doom Scroller Intern** | Bengaluru | 🏠 Remote | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9058720904&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Zirodigital | **Video &amp; Graphic Design Intern** | Hyderabad | 🏢 On-site | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1076370888&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| MotionGility | **Video Editing Intern** | Indore | 🏢 On-site | 14 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4915415860&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Lakshya Digital | **3D Animation Internship (Gurgaon)** | Gurugram | — | 13 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8439438401&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Business Development (7)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Lokal App | **Business Strategy Intern ( Gyan TV )** | Bengaluru | — | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1357848166&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Integra Magna | **Business Development Intern (Creative/Design Studio)** | India | 🏠 Remote | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5883335331&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Integra Magna | **Business Development Intern (Creative/Design Studio)** | India | 🏠 Remote | 25 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1129026824&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Walter P Moore | **Business Development Intern** | Pune | — | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1816232730&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Qevn | **Business Development Intern** | India | 🏠 Remote | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6223025851&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Integra Magna | **Business Development Intern** | India | 🏠 Remote | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5791018781&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Team Pumpkin | **Intern - Business Development** | Noida | — | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8671412829&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Design (UI/UX/Graphic) (7)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Webito Infotech | **Product Design Intern** | Surat | 🏢 On-site | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1026258321&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Innovaccer Analytics | **Intern- Product Design** | Noida | — | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9234141260&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Integra Magna | **Graphic Design Intern** | India | 🏠 Remote | 30 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1140052233&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Integra Magna | **Graphic Design Intern** | India | 🏠 Remote | 30 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5106333558&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Team Pumpkin | **Motion Design Intern** | Noida | — | 21 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5425958642&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Landor | **Springboard Internship - Creative 2D** | Delhi | 🔀 Hybrid | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5521245504&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Moshi Moshi | **Graphic Design Intern** | Bengaluru | 🏢 On-site | 16 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5125643764&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Other / General (7)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Silicon Labs | **Intern - SW** | Hyderabad | — | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3173345879&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| TriNet USA, Inc. | **Intern** | Hyderabad | 🏢 On-site | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6143985699&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| hpe | **Intern** | Bengaluru | 🏠 Remote | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1521159084&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| atica | **Revenue Associate Intern** | Pune | 🏢 On-site | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8353745405&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| hsquare | **Community &amp; Event Management Intern** | Mormugao | 🏢 On-site | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1030988500&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| hsquare | **Community &amp; Event Management Intern** | Ahmedabad | 🏢 On-site | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5036285032&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| hsquare | **Community &amp; Event Management Intern** | Surat | 🏢 On-site | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5483704953&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Administrative and Office Support (6)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Medtronic | **Co-op/Apprentice (Non-Tech)** | Mumbai | — | 30 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4428004786&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| HERMES MAROQUINERIE-SELLERIE (HMS) | **Executive Assistant Intern** | Mumbai | — | 25 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5569366448&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Crowe | **Business Operations Apprentice** | Hyderabad | 🏢 On-site | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5554973572&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Landor | **Springboard Internship - Client Services** | Delhi | 🔀 Hybrid | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4213198400&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Caterpillar | **Intern - Catalog/MIS** | Ahmedabad | — | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5591338622&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Medtronic | **Co-op/Apprentice (Non-Tech)** | Delhi | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2936799692&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Customer Support and Success (5)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Bank of America | **Apprentice** | Mumbai | 🏢 On-site | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3347922058&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| CloudSEK | **Product Specialist - Intern** | Bengaluru | 🏢 On-site | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6023525588&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Amber Student | **Customer Support Intern** | India | 🏢 On-site | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9893421880&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| DNV | **Finance Intern - Collections** | Pune | — | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7523999679&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Dun &amp; Bradstreet | **Intern (R-20146)** | Mumbai | 🏢 On-site | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2677613258&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Engineering (General) (5)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Cushman &amp; Wakefield | **EIC Apprentice** | Gurugram | — | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1105201353&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Enerpac Tool Group Corporation | **Intern/Co Op/Student** | Bengaluru | — | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1054746796&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| newspace | **Research Intern – GNSS &amp; Navigation Systems** | Bengaluru | — | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2347794610&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Walter P Moore | **Engineering Intern - Diagnostics** | Pune | — | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7766993296&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Airbus India Private Limited | **Intern - Maintenance Engineering &amp; Services** | Bengaluru | 🔀 Hybrid | 16 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3083525744&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Product Management (5)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Nutrabay | **Product Intern (Supply Chain)** | Gurugram | — | 3 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4451742631&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Nutrabay | **Product Intern** | Gurugram | — | 3 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8894823781&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| ConveGenius | **Product Research Intern** | Uttar Pradesh | 🏢 On-site | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2372176938&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| G-P | **Product Management Intern – AI &amp; Analytics** | India | 🏠 Remote | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5300836491&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Techlyticaly | **Product Operations Intern** | Delhi | 🏠 Remote | 12 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6330493365&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Content and Copywriting (4)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| AMPM Network | **Social Media &amp; Editorial Intern** | Mumbai | 🏢 On-site | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2705569570&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| ketto | **Content Writer- Intern** | Mumbai | — | 16 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5789854154&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| MotionGility | **Content Writing Intern** | Indore | 🏢 On-site | 14 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1124553630&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| ketto | **Content Writer- Intern** | Mumbai | — | 11 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8912919495&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Healthcare - Non-Clinical (4)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| THF | **Intern- Programme** | Jaipur | — | 28 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1027747915&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Dozee | **Associate- Customer Success - Intern** | Mumbai | 🏢 On-site | 25 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5652242061&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Dozee | **Associate- Customer Success - Intern** | Lucknow | 🏢 On-site | 20 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9976240125&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Innovaccer Analytics | **Apprentice - Clinical Informatics** | Noida | — | 18 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6977970658&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Legal, Risk and Compliance (4)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| TriNet USA, Inc. | **Intern** | Hyderabad | 🏢 On-site | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1008054991&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Vcheck | **Due Diligence Intern** | Pune | 🏢 On-site | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8657402749&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Versatile.club | **Legal Intern** | India | 🏠 Remote | 30 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1083676638&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Unbox Robotics | **Company Secretary Management Trainee (Intern)** | Pune | 🏢 On-site | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3006458148&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Project and Program Management (4)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| FINACPLUS GLOBAL SERVICES PVT LTD | **Scrum Master Intern** | Bengaluru | 🏢 On-site | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2524336768&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Arete Incident Response | **Intern-Project Coordinator, Technical Operations** | Hyderabad | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4460448109&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Cushman &amp; Wakefield | **EIC - Intern** | India | — | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9034509105&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Gaura Nitai Technologies | **Project management intern** | Bengaluru | 🏢 On-site | 20 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7920905149&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Accounting and Auditing (3)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Glean | **Accounting Apprentice (4PM to 1AM IST Shift)** | Bengaluru | 🏢 On-site | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1060836058&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Kaufman Rossin | **US Tax Apprentice ( 1120 )** | Bengaluru | 🔀 Hybrid | 23 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5531230380&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| SEL | **Finance Intern** | Bengaluru | — | 11 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2762513122&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Consulting (3)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Crowe | **Third Party Risk Intern** | Hyderabad | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3480722883&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Cushman &amp; Wakefield | **EIC Intern** | Gurugram | 🏢 On-site | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9684517755&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Cushman &amp; Wakefield | **EIC Intern** | Gurugram | 🏢 On-site | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3435420146&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Engineering - Mechanical (3)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Airbus India Private Limited | **Retrofit Solutions Associate Engineer - Intern** | Bengaluru | 🔀 Hybrid | 6 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7003143440&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Valmet | **Apprentice Trainee, Engineering** | Chennai | 🏢 On-site | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8965888918&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Thales | **TechPub Intern** | Bengaluru | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7178550225&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Legal risk and compliance (3)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Netradyne | **Legal Intern** | Bengaluru | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2758128823&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Arete Incident Response | **Intern - Document Review Services** | Hyderabad | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5218126871&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Nutrabay | **Intern - Legal** | Delhi | 🏢 On-site | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3227126806&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Quality Assurance and Testing (3)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Scopely | **Intern - QA Engineer** | Bengaluru | 🔀 Hybrid | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6469109891&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Primetrace Technologies | **QA Intern** | Bengaluru | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7119941609&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Blue Machines AI | **QA Intern** | Bengaluru | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5480832628&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Architecture and Interior Design (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Landor | **Springboard Internship - Architecture** | Mumbai | 🔀 Hybrid | 17 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7649903480&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| acenzo | **Architect Intern** | Delhi | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1136088246&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Data and Analytics (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| GODESI MANDI | **Data Intern \| Bidadi** | Bidadi | 🏢 On-site | 14 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1063622448&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| M2P | **Intern - Data &amp; AI** | Chennai | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3614329997&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Education and Training (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Proximity Works | **Unpaid Intern / Volunteer - Lead, Monitoring, Evaluation &amp; Learning (MEL)** | Mumbai | 🏠 Remote | 29 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2910358994&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| hsquare | **Community &amp; Event Management Intern** | Jaipur | 🏢 On-site | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4427266851&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Engineering - Hardware (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Thales | **Mechanical Intern** | Bengaluru | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1895353351&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Thales | **Hardware Intern** | Bengaluru | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5690005864&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Information Technology (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Crowe | **Azure Administrator Apprentice** | Hyderabad | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2164163202&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Dow Chemical International Pvt Ltd | **IS Campus Internship 2027** | Navi Mumbai | 🏢 On-site | 3 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9164185575&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Marketing (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| AlgoShack | **Marketing Executive Intern** | Bengaluru | — | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8688454429&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Niyo | **Brand/ Communication - Intern** | Bengaluru | 🏢 On-site | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5811201720&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>sales (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Sid&#39;s Farm | **Sales Trainee** | Telangana | — | 4 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7731296006&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Fresh Prints | **Inside Sales Intern** | Hyderabad | 🏠 Remote | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1103327948&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Security (IT/Physical) (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| CloudSEK | **Customer Threat Advisor - Intern (Offensive)** | Bengaluru | — | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9787258264&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| Cyber Toddler | **SOC Technical Project Lead Intern** | India | 🏠 Remote | 16 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7155010991&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>business analyst (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Blitz | **Business Analyst Intern** | Bengaluru | — | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8802720535&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>community management (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| hsquare | **Community Intern** | Pune | — | 10 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4093016675&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Cybersecurity (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| CloudSEK | **Security Consultant Intern** | Bengaluru | — | 27 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3504063226&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Data Annotation (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Origin | **CVAT Annotation Intern** | Bengaluru | — | 2 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1584751840&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Engineering - Electrical (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Walter P Moore | **Electrical Intern – MEP** | Pune | — | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6169358975&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>engineering design (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Jord International | **Inventor Apprentice** | Vadodara | — | 19 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1007001441&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>finance (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| reward360 | **FinOps Intern** | Bengaluru | 🏢 On-site | 25 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1728096637&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Finance (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| CloudThat | **Finance Trainee** | Bengaluru | 🏢 On-site | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7350358620&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>game design (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Scopely | **Intern - Game Design (Slot)** | Bengaluru | 🔀 Hybrid | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7322190491&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Healthcare - Clinical (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Nference | **Intern - Clinical Scientist** | Bengaluru | — | 🆕 7 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8580034423&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Human Resources (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| atica | **HR Intern** | Pune | 🏠 Remote | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3980806008&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>marketing (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Sid&#39;s Farm | **Marketing Trainee - BTL Team - Pune- Off Campus** | Telangana | — | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3519547172&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Product Design (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Toddle | **Intern, Product Designer** | Bengaluru | 🏢 On-site | 26 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9195538612&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>product management (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| ClickPost | **AI Product Management Intern** | Bengaluru | 🏢 On-site | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2317315554&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Real Estate (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Cushman &amp; Wakefield | **EIC Apprentice** | Mumbai | — | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=9398834136&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Recruitment (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| iTeach | **Recruitment Intern** | Pune | — | 1 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=2241701215&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Sales (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| ClickPost | **SDR US - Intern** | Bengaluru | — | 24 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=8657935046&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Supply Chain, Logistics and Procurement (1)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Snitch Apparels Pvt. Ltd. | **B2B Logistics Operations Intern** | Bengaluru | — | 30 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6273096217&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+<details>
+<summary><h3>Other (2)</h3></summary>
+
+| Company | Role | Location | Work model | Posted | Apply |
+| --- | --- | --- | --- | ---: | :---: |
+| Analog Devices, Inc. | **Product Application Intern** | Bengaluru | — | 🆕 8 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=4726447105&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+| sisainfosec | **Order Book Executive Intern (Returnship Program)** | Bengaluru | — | 20 Nov | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=1035378082&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
+
+</details>
+
+
+<!-- Pages build: 63927200fa0f621de0f0820ad6ce0e66c0e160dbd7dc0190b3486fe8f4a23112 -->
