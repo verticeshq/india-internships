@@ -34,18 +34,27 @@ jobs:
             generator=.board-generator/publish.mjs
           fi
           node "$generator"
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/configure-pages@v5
+        if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
       - uses: actions/upload-pages-artifact@v4
+        if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         with:
           path: dist
       - name: Deploy the board
+        if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Update the README
+        if: steps.changes.outputs.changed == 'true'
         run: |
-          if git diff --quiet -- README.md; then
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md

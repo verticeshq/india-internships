@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
@@ -9,7 +10,7 @@ const usStates = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA 
 const usNames = new Set('alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|district of columbia'.split('|'));
 const internship = /\b(?:intern(?:ship)?s?|co[- ]?op)\b/i;
 const senior = /\b(?:senior|sr\.?|principal|lead|staff|director|manager|head|iii|iv)\b/i;
-const graduate = /\b(?:new grad(?:uate)?|recent graduates?|university grad(?:uate)?|early careers?|entry[- ]level|graduate (?:program|scheme|trainee))\b/i;
+const graduate = /\b(?:new grad(?:uate)?|recent graduates?|university grad(?:uate)?|entry[- ]level|graduate (?:program|scheme|trainee))\b|^early careers?\s*[-:–]/i;
 
 function localLocation(location, country) {
   if (typeof location !== 'string') return false;
@@ -21,6 +22,16 @@ function localLocation(location, country) {
   return normalized.some(part => ['united states', 'united states of america', 'usa', 'u.s.', 'us'].includes(part))
     || (parts.length > 1 && parts.at(-1) !== 'IN' && usStates.has(parts.at(-1)))
     || (normalized.at(-1) !== 'georgia' && usNames.has(normalized.at(-1)));
+}
+
+function dateOnly(value) {
+  if (typeof value !== 'string') return '';
+  const clean = value.trim();
+  if (!/^\d{4}-\d{2}-\d{2}|^\d{1,2}[- ](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[- ]\d{4}$/i.test(clean)) return '';
+  const iso = /^\d{4}-\d{2}-\d{2}/.test(clean);
+  const date = new Date(iso ? clean : clean + ' UTC');
+  if (Number.isNaN(date.getTime())) return '';
+  return iso ? clean.slice(0, 10) : date.toISOString().slice(0, 10);
 }
 
 function track(url, config, surface) {
@@ -46,19 +57,20 @@ export function selectJobs(rows, config) {
     if (config.type === 'internship' && !internship.test(row.title)) continue;
     if (config.type === 'entry-level' && (internship.test(row.title) || senior.test(row.title))) continue;
     if (config.country === 'US' && config.type === 'entry-level' && !graduate.test(row.title)) continue;
-    const date = row.publishedDate ?? row.postedAt ?? row.dates?.published;
+    const date = dateOnly(row.publishedDate ?? row.postedAt ?? row.dates?.published);
     const company = typeof row.company === 'string' ? row.company : row.company?.name;
     const job = {
       id,
       title: row.title.trim(),
       company: typeof company === 'string' ? company.trim() : '',
       location: locations.join(' / '),
-      date: typeof date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(date) ? date.slice(0, 10) : '',
+      date,
+      recency: date || dateOnly(row.updatedAt),
       url: `${site}/jobs/search?jobId=${encodeURIComponent(id)}`,
     };
-    if (!eligible.has(id) || eligible.get(id).date < job.date) eligible.set(id, job);
+    if (!eligible.has(id) || eligible.get(id).recency < job.recency) eligible.set(id, job);
   }
-  return [...eligible.values()].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)).slice(0, limit);
+  return [...eligible.values()].sort((a, b) => b.recency.localeCompare(a.recency) || a.id.localeCompare(b.id)).slice(0, limit);
 }
 
 async function getJson(url, options) {
@@ -109,12 +121,14 @@ export function render(config, jobs, repository) {
   const repo = `https://github.com/${repository}`;
   const title = html(config.title);
   const status = jobs.length ? '' : 'No matching listings in the latest refresh.';
+  const knownDates = jobs.some(job => job.date);
   const readme = [
     `# ${config.title}`, '',
     `[Open the job board](${pages}) · [Browse on Vertices](${track(config.destination, config, 'readme')})`, '',
     'This shortlist is refreshed automatically every six hours.', '',
-    ...(jobs.length ? ['| Company | Role | Location | Posted |', '| --- | --- | --- | --- |',
-      ...jobs.map(job => `| ${md(job.company || '—')} | [${md(job.title)}](${track(job.url, config, 'readme')}) | ${md(job.location)} | ${job.date || '—'} |`)] : [status]), '',
+    ...(jobs.length ? [knownDates ? '| Company | Role | Location | Posted |' : '| Company | Role | Location |',
+      knownDates ? '| --- | --- | --- | --- |' : '| --- | --- | --- |',
+      ...jobs.map(job => `| ${md(job.company || '—')} | [${md(job.title)}](${track(job.url, config, 'readme')}) | ${md(job.location)} |${knownDates ? ` ${job.date || '—'} |` : ''}`)] : [status]), '',
   ].join('\n');
   const cards = jobs.map(job => `<li><article><p class="company">${html(job.company)}</p><h2>${html(job.title)}</h2><p class="meta">${html(job.location)}${job.date ? ' · ' + job.date : ''}</p><a href="${html(track(job.url, config, 'pages'))}">View on Vertices <span aria-hidden="true">↗</span></a></article></li>`).join('\n');
   const page = `<!doctype html>
@@ -164,6 +178,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const { readme, page } = render(config, jobs, repository);
   await mkdir('dist', { recursive: true });
   await writeFile('dist/index.html', page);
-  await writeFile('README.md', readme);
+  const fingerprint = createHash('sha256').update(page).digest('hex');
+  await writeFile('README.md', readme + `\n<!-- Pages build: ${fingerprint} -->\n`);
   console.log(`Generated both boards with ${jobs.length} eligible listings.`);
 }
