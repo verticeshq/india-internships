@@ -1,0 +1,174 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { getJobs, render, selectJobs } from './publish.mjs';
+
+const us = type => ({ country: 'US', type });
+const india = type => ({ country: 'IN', type });
+const row = (jobId, title, locations, extra = {}) => ({ jobId, title, locations, company: 'Acme', publishedDate: '2026-12-01', ...extra });
+const titles = jobs => jobs.map(job => job.title);
+
+test('US boards trust the curated feed instead of re-filtering titles', () => {
+  const rows = [
+    row('1', 'Manufacturing Engineer Co-Op', ['Chicago, Illinois, United States']),
+    row('2', 'Research Fellow', ['New York, New York, United States']),
+    row('3', 'Data Research Fellowship', ['Remote, United States']),
+  ];
+  assert.deepEqual(titles(selectJobs(rows, us('internship'))).sort(), ['Data Research Fellowship', 'Manufacturing Engineer Co-Op', 'Research Fellow']);
+});
+
+test('US new-grad board keeps titles the old heuristics dropped', () => {
+  const rows = [
+    row('1', 'Quantitative Researcher - 2027 Graduates', ['New York, New York, United States']),
+    row('2', 'Rotational Development Program', ['Remote, United States']),
+    row('3', 'Junior Software Engineer', ['United States']),
+    row('4', 'Associate Account Manager', ['Boston, Massachusetts, United States']),
+    row('5', 'Assistant Manager - Fashion Place', ['Dallas, Texas, United States']),
+  ];
+  assert.equal(selectJobs(rows, us('entry-level')).length, 5);
+});
+
+test('US boards do not re-apply location parsing', () => {
+  const rows = [row('1', 'Intern', ['Chicago']), row('2', 'Intern', ['Chicago, IL'])];
+  const jobs = selectJobs(rows, us('internship'));
+  assert.equal(jobs.length, 2);
+});
+
+test('US rows are validated, deduplicated by job id and locations are deduplicated', () => {
+  const rows = [
+    row('1', 'Intern', ['Chicago, Illinois, United States', ' Chicago, Illinois, United States '], { publishedDate: '2026-11-20' }),
+    row('1', 'Intern', ['Chicago, Illinois, United States'], { publishedDate: '2026-12-02' }),
+    row('bad id!', 'Intern', ['Remote, United States']),
+    row('2', '   ', ['Remote, United States']),
+    row('3', 'Intern', []),
+    row('4', 'Intern', [null, '']),
+    null,
+  ];
+  const jobs = selectJobs(rows, us('internship'));
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].date, '2026-12-02');
+  assert.equal(jobs[0].location, 'Chicago, Illinois, United States');
+});
+
+test('US rows keep the optional company website as the logo domain and work without it', () => {
+  const [withSite, without] = selectJobs([
+    row('1', 'Intern', ['Remote, United States'], { company: 'Databricks', companyWebsite: 'https://www.databricks.com' }),
+    row('2', 'Intern', ['Remote, United States'], { company: 'Unknown Co', publishedDate: '2026-12-02' }),
+  ], us('internship')).sort((a, b) => a.id.localeCompare(b.id));
+  assert.equal(withSite.logoDomain, 'databricks.com');
+  assert.equal(without.logoDomain, '');
+  assert.equal(without.location, 'Remote, United States');
+});
+
+test('a non-array source is rejected', () => {
+  assert.throws(() => selectJobs({}, us('internship')), /jobs array/);
+});
+
+// India: the feed's own country data replaces the old list of city names.
+const inRow = (jobId, title, places, extra = {}) => ({
+  jobId, title, company: 'Acme', publishedDate: '2026-12-01',
+  locations: places.map(place => place[0]), locationCountries: places.map(place => place[1]), ...extra,
+});
+
+test('India boards recognise Indian places from the feed country data, not from a city list', () => {
+  const rows = [
+    inRow('1', 'Associate Engineer', [['Raipur', 'IN']]),
+    inRow('2', 'Associate Engineer', [['Guwahati', 'IN']]),
+    inRow('3', 'Associate Engineer', [['Chicago', 'US']]),
+    inRow('4', 'Associate Engineer', [['Pune', 'IN'], ['Austin', 'US']]),
+    inRow('5', 'Associate Engineer', [['Mumbai']]),
+  ];
+  const jobs = selectJobs(rows, india('entry-level'));
+  assert.deepEqual(jobs.map(job => job.id).sort(), ['1', '2', '4']);
+  assert.equal(jobs.find(job => job.id === '4').location, 'Pune');
+});
+
+test('India rows without country data are never published', () => {
+  assert.equal(selectJobs([{ jobId: '1', title: 'Software Intern', locations: ['Pune'] }], india('internship')).length, 0);
+  assert.equal(selectJobs([{ jobId: '1', title: 'Software Intern', locations: ['Pune'], locationCountries: ['IN', 'US'] }], india('internship')).length, 0);
+});
+
+test('India internship board keeps intern and co-op titles and the feed trainee and apprentice titles', () => {
+  const rows = [
+    inRow('1', 'Software Intern', [['Pune', 'IN']]),
+    inRow('2', 'Internship Program Manager', [['Mumbai', 'IN']]),
+    inRow('3', 'Apprentice - Retail Ops', [['Bengaluru', 'IN']]),
+    inRow('4', 'HR Trainee', [['Madurai', 'IN']]),
+    inRow('5', 'Analyst', [['Bengaluru', 'IN']]),
+    inRow('6', 'Management Trainee', [['Raipur', 'IN']], { feed: 'entry-level' }),
+    inRow('7', 'SDE Internship (Next Js)', [['India', 'IN']], { feed: 'entry-level' }),
+  ];
+  assert.deepEqual(selectJobs(rows, india('internship')).map(job => job.id).sort(), ['1', '2', '3', '4', '7']);
+});
+
+test('India entry-level board drops intern and senior titles but keeps associate, trainee and lead-generation roles', () => {
+  const rows = [
+    inRow('1', 'Associate Manager', [['Pune', 'IN']]),
+    inRow('2', 'Assistant Manager - Business Development', [['Pune', 'IN']]),
+    inRow('3', 'Process Executive - Lead Generation', [['Delhi', 'IN']]),
+    inRow('4', 'Manager Trainee', [['Kanpur', 'IN']]),
+    inRow('5', 'Customer Support Team Lead', [['Hyderabad', 'IN']]),
+    inRow('6', 'Senior Executive - Brand', [['Gurugram', 'IN']]),
+    inRow('7', 'Head of Growth', [['Pune', 'IN']]),
+    inRow('8', 'Enterprise Success Manager', [['Bengaluru', 'IN']]),
+    inRow('9', 'Graphic Design Intern', [['India', 'IN']]),
+    inRow('10', 'Associate Director', [['Mumbai', 'IN']]),
+  ];
+  assert.deepEqual(selectJobs(rows, india('entry-level')).map(job => job.id).sort(), ['1', '2', '3', '4']);
+});
+
+test('India rows keep the legacy formatted date, the unchanged location text and no invented website', () => {
+  const [job] = selectJobs([inRow('9', 'Software Intern', [['Pune', 'IN'], ['Pune', 'IN']], { company: 'Paytm', publishedDate: '08-Dec-2026' })], india('internship'));
+  assert.equal(job.date, '2026-12-08');
+  assert.equal(job.logoDomain, 'paytm.com');
+  assert.equal(job.location, 'Pune / Pune');
+});
+
+function mockFeeds(feeds) {
+  const calls = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async url => {
+    calls.push(String(url));
+    const key = String(url).replace('https://api.verticeshq.com/v1/jobs/', '');
+    return { ok: true, status: 200, json: async () => feeds[key] };
+  };
+  return { calls, restore: () => { globalThis.fetch = original; } };
+}
+
+test('US boards fetch the curated endpoint with countryCode=US', async () => {
+  const mock = mockFeeds({ 'internship?countryCode=US': { jobs: [row('1', 'Intern', ['Remote, United States'])] } });
+  try {
+    assert.equal((await getJobs(us('internship'))).length, 1);
+    assert.deepEqual(mock.calls, ['https://api.verticeshq.com/v1/jobs/internship?countryCode=US']);
+  } finally { mock.restore(); }
+});
+
+test('the India internship board also reads the entry-level feed and tags those rows', async () => {
+  const mock = mockFeeds({
+    internship: { jobs: [inRow('1', 'Software Intern', [['Pune', 'IN']])] },
+    'entry-level': { jobs: [inRow('2', 'SDE Internship', [['India', 'IN']])] },
+  });
+  try {
+    const rows = await getJobs(india('internship'));
+    assert.deepEqual(rows.map(r => [r.jobId, r.feed]), [['1', undefined], ['2', 'entry-level']]);
+    assert.equal(selectJobs(rows, india('internship')).length, 2);
+  } finally { mock.restore(); }
+});
+
+test('an India feed without country data fails instead of publishing an empty board', async () => {
+  const mock = mockFeeds({ 'entry-level': { jobs: [{ jobId: '1', title: 'Associate', locations: ['Pune'] }] } });
+  try {
+    await assert.rejects(getJobs(india('entry-level')), /no country data/);
+  } finally { mock.restore(); }
+});
+
+test('an oversized README says how many listings it shows', () => {
+  const rows = Array.from({ length: 3000 }, (_, i) => ({ id: String(i), title: 'Associate Engineer '.repeat(10), company: 'Acme', logoDomain: '', location: 'Raipur', date: '2026-12-01', recency: '2026-12-01', url: 'https://www.verticeshq.com/jobs/search?jobId=' + i }));
+  const warn = console.warn; const warnings = [];
+  console.warn = message => warnings.push(message);
+  try {
+    const { readme } = render({ title: 'Entry-level jobs in India', country: 'IN', type: 'entry-level', destination: 'https://www.verticeshq.com/x' }, rows, 'verticeshq/india-entry-level-jobs');
+    assert.ok(Buffer.byteLength(readme) <= 500 * 1024);
+    assert.match(readme, /Showing the newest [\d,]+ of 3,000 listings/);
+    assert.match(warnings.join(), /README truncated/);
+  } finally { console.warn = warn; }
+});

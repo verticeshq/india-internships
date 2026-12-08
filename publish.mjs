@@ -31,23 +31,20 @@ const curatedCompanyDomains = new Map([
   ['tracelink, inc', 'tracelink.com'],
   ['wells fargo', 'wellsfargo.com'],
 ]);
-const indiaLocations = new Set(('india|bengaluru|bangalore|mumbai|navi mumbai|pune|hyderabad|chennai|delhi|new delhi|noida|greater noida|gurugram|gurgaon|kolkata|ahmedabad|gandhinagar|jaipur|indore|bhopal|kochi|cochin|thiruvananthapuram|coimbatore|chandigarh|lucknow|nagpur|surat|vadodara|mysuru|visakhapatnam|bhubaneswar|patna|ranchi|madhya pradesh|maharashtra|telangana|karnataka|tamil nadu|rajasthan|gujarat|kerala|haryana|uttar pradesh|west bengal|odisha|punjab').split('|'));
-const usStates = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' '));
-const usNames = new Set('alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|district of columbia'.split('|'));
 const internship = /\b(?:intern(?:ship)?s?|co[- ]?op)\b/i;
-const senior = /\b(?:senior|sr\.?|principal|lead|staff|director|manager|head|iii|iv)\b/i;
-const graduate = /\b(?:new grad(?:uate)?|recent graduates?|university grad(?:uate)?|entry[- ]level|graduate (?:program|scheme|trainee))\b|^early careers?\s*[-:–]/i;
+const traineeship = /\b(?:apprentice(?:ship)?|trainee)\b/i;
+const seniorStrong = /\b(?:senior|sr\.?|principal|staff|director|head|iii|iv)\b/i;
+const seniorWeak = /\b(?:manager|lead)\b/i;
+// "Associate Manager", "Manager Trainee" and "Lead Generation" are entry roles, not management.
+const entryRole = /^(?:associate|assistant)\b|\btrainee\b|\blead[ -]?generation\b/i;
+const seniorTitle = title => seniorStrong.test(title) || (seniorWeak.test(title) && !entryRole.test(title));
 
-function localLocation(location, country) {
-  if (typeof location !== 'string') return false;
-  const parts = location.split(/[,;|]/).map(part => part.trim()).filter(Boolean);
-  const normalized = parts.map(part => part.toLowerCase());
-  if (country === 'IN') {
-    return normalized.includes('india') || indiaLocations.has(normalized.at(-1));
-  }
-  return normalized.some(part => ['united states', 'united states of america', 'usa', 'u.s.', 'us'].includes(part))
-    || (parts.length > 1 && parts.at(-1) !== 'IN' && usStates.has(parts.at(-1)))
-    || (normalized.at(-1) !== 'georgia' && usNames.has(normalized.at(-1)));
+// The curated feed lists the country of every location (locationCountries, aligned with locations), so Indian
+// places are recognised from the data instead of from a list of city names.
+function indiaLocations(row) {
+  if (!Array.isArray(row.locations) || !Array.isArray(row.locationCountries)
+      || row.locationCountries.length !== row.locations.length) return [];
+  return row.locations.filter((location, index) => typeof location === 'string' && row.locationCountries[index] === 'IN');
 }
 
 function logoDomain(row, company) {
@@ -87,20 +84,28 @@ function track(url, config, surface) {
   return out.href;
 }
 
+// The US feeds come from the curated Jobs API endpoints, which own eligibility (geography, recency, role and
+// seniority). For them this only validates the row shape and deduplicates. The India feeds are unfiltered
+// legacy feeds, so they still get the country and title checks below.
 export function selectJobs(rows, config) {
   if (!Array.isArray(rows)) throw new Error('The jobs response is missing its jobs array.');
+  const curated = config.country === 'US';
   const eligible = new Map();
   for (const row of rows) {
     if (!row || typeof row.title !== 'string' || !row.title.trim()) continue;
     const id = String(row.jobId ?? '');
     if (!/^[a-z0-9_-]+$/i.test(id)) continue;
-    const locations = Array.isArray(row.locations)
-      ? row.locations.filter(location => localLocation(location, config.country))
-      : [];
+    const locations = curated
+      ? (Array.isArray(row.locations) ? row.locations.filter(location => typeof location === 'string' && location.trim()) : [])
+      : indiaLocations(row);
     if (!locations.length) continue;
-    if (config.type === 'internship' && !internship.test(row.title)) continue;
-    if (config.type === 'entry-level' && (internship.test(row.title) || senior.test(row.title))) continue;
-    if (config.country === 'US' && config.type === 'entry-level' && !graduate.test(row.title)) continue;
+    if (!curated) {
+      // Apprentice and trainee titles count on the internship board only when the internship feed listed them;
+      // rows borrowed from the entry-level feed need an intern or co-op title.
+      if (config.type === 'internship' && !internship.test(row.title)
+          && !(row.feed !== 'entry-level' && traineeship.test(row.title))) continue;
+      if (config.type === 'entry-level' && (internship.test(row.title) || seniorTitle(row.title))) continue;
+    }
     const date = dateOnly(row.publishedDate ?? row.postedAt ?? row.dates?.published);
     const companyName = typeof row.company === 'string' ? row.company : row.company?.name;
     const company = typeof companyName === 'string' ? companyName.trim() : '';
@@ -109,7 +114,7 @@ export function selectJobs(rows, config) {
       title: row.title.trim(),
       company,
       logoDomain: logoDomain(row, company),
-      location: locations.join(' / '),
+      location: (curated ? [...new Set(locations.map(location => location.trim()))] : locations).join(' / '),
       date,
       recency: date || dateOnly(row.updatedAt),
       url: `${site}/jobs/search?jobId=${encodeURIComponent(id)}`,
@@ -125,35 +130,23 @@ async function getJson(url, options) {
   return response.json();
 }
 
-async function getJobs(config) {
-  if (config.country === 'IN') {
-    const result = await getJson(`${api}/v1/jobs/${config.type}`);
-    if (!Array.isArray(result?.jobs) || !result.jobs.length) throw new Error('Curated feed returned no source rows.');
-    return result.jobs;
-  }
+async function getFeed(type, query) {
+  const result = await getJson(`${api}/v1/jobs/${type}${query}`);
+  if (!Array.isArray(result?.jobs) || !result.jobs.length) throw new Error('Curated feed returned no source rows.');
+  return result.jobs;
+}
 
-  const rows = [];
-  const filters = {
-    countryCode: 'US',
-    employmentType: config.type === 'internship' ? 'internship' : 'full_time',
-    updatedWithinDays: 14,
-  };
-  const searches = config.type === 'internship' ? [''] : ['new grad', 'entry level', 'early career'];
-  for (const query of searches) {
-    let offset = 0;
-    for (let page = 0; page < 5; page++) {
-      const result = await getJson(`${api}/v1/agents/jobs/search`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...filters, ...(query && { query }), offset }),
-      });
-      if (!Array.isArray(result?.data?.jobs)) throw new Error('Agent search returned an unexpected response.');
-      rows.push(...result.data.jobs);
-      const next = result.data.nextOffset;
-      if (next === null) break;
-      if (!Number.isInteger(next) || next <= offset) throw new Error('Agent search returned invalid pagination.');
-      offset = next;
-    }
+export async function getJobs(config) {
+  if (config.country === 'US') return getFeed(config.type, '?countryCode=US');
+
+  const rows = await getFeed(config.type, '');
+  // Failing here keeps the last published board instead of publishing an empty one.
+  if (!rows.some(row => Array.isArray(row.locationCountries)))
+    throw new Error('The India feed has no country data yet; deploy the Jobs API change first.');
+  if (config.type === 'internship') {
+    // Some internships are classified as entry-level by the API; the title decides which board they belong to.
+    const entryLevel = await getFeed('entry-level', '');
+    rows.push(...entryLevel.map(row => ({ ...row, feed: 'entry-level' })));
   }
   return rows;
 }
@@ -162,6 +155,7 @@ const md = value => html(value).replace(/[\\|\x5b\x5d`*_]/g, '\\$&').replace(/\s
 
 const readmeFingerprint = hash => `\n<!-- Pages build: ${hash} -->\n`;
 const fingerprintBytes = Buffer.byteLength(readmeFingerprint('0'.repeat(64)));
+const truncationNoteBytes = 256;
 const readmeLogo = 'https://raw.githubusercontent.com/verticeshq/india-internships/main/board-assets/vertices-logo.svg';
 const readmeCount = new Intl.NumberFormat('en-US');
 const readmeDate = new Intl.DateTimeFormat('en-GB', {
@@ -194,8 +188,9 @@ function renderReadme(config, jobs, pages, slug) {
   const latest = '## Latest listings\n\n' + columns;
   const older = '\n## Older listings\n\n' + columns;
   const lines = [heading, latest];
-  let bytes = Buffer.byteLength(heading + latest) + fingerprintBytes;
+  let bytes = Buffer.byteLength(heading + latest) + fingerprintBytes + truncationNoteBytes;
   let olderCount = 0;
+  let shown = 0;
 
   for (const [index, job] of jobs.entries()) {
     const date = job.date ? readmeDate.format(new Date(job.date)).replaceAll(' ', '\u00a0') : '—';
@@ -206,9 +201,19 @@ function renderReadme(config, jobs, pages, slug) {
     if (bytes + length > githubReadmeLimitBytes) break;
     lines.push(entry);
     bytes += length;
+    shown++;
     if (index >= pageLimit) olderCount++;
   }
 
+  // GitHub stops rendering a README past its size limit, so say so instead of dropping rows silently.
+  if (shown < jobs.length) {
+    lines.push(`
+_Showing the newest ${readmeCount.format(shown)} of ${readmeCount.format(jobs.length)} listings; GitHub limits the README size._
+`);
+    console.warn(`README truncated: ${shown} of ${jobs.length} listings fit within ${githubReadmeLimitBytes} bytes.`);
+  } else if (bytes > githubReadmeLimitBytes * 0.9) {
+    console.warn(`README is at ${Math.round(100 * bytes / githubReadmeLimitBytes)}% of the ${githubReadmeLimitBytes} byte limit.`);
+  }
   return { readme: lines.join(''), olderCount };
 }
 
