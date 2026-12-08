@@ -6,6 +6,30 @@ import { escapeHtml as html, renderBoardPage } from './board-page.mjs';
 const api = 'https://api.verticeshq.com';
 const site = 'https://www.verticeshq.com';
 const limit = 40;
+
+// The legacy curated feed includes company names without domains.
+const curatedCompanyDomains = new Map([
+  ['airbus india private limited', 'airbus.com'],
+  ['cognizant', 'cognizant.com'],
+  ['concentrix', 'concentrix.com'],
+  ['cushman & wakefield', 'cushmanwakefield.com'],
+  ['dow chemical international pvt ltd', 'dow.com'],
+  ['fedex', 'fedex.com'],
+  ['hitachi energy technology services private limited', 'hitachienergy.com'],
+  ['innovaccer analytics', 'innovaccer.com'],
+  ['kinaxis inc.', 'kinaxis.com'],
+  ['logitech', 'logitech.com'],
+  ['lseg', 'lseg.com'],
+  ['netradyne', 'netradyne.com'],
+  ['paytm', 'paytm.com'],
+  ['proofpoint', 'proofpoint.com'],
+  ['s&p global', 'spglobal.com'],
+  ['sambanova systems', 'sambanova.ai'],
+  ['silicon labs', 'silabs.com'],
+  ['target', 'target.com'],
+  ['tracelink, inc', 'tracelink.com'],
+  ['wells fargo', 'wellsfargo.com'],
+]);
 const indiaLocations = new Set(('india|bengaluru|bangalore|mumbai|navi mumbai|pune|hyderabad|chennai|delhi|new delhi|noida|greater noida|gurugram|gurgaon|kolkata|ahmedabad|gandhinagar|jaipur|indore|bhopal|kochi|cochin|thiruvananthapuram|coimbatore|chandigarh|lucknow|nagpur|surat|vadodara|mysuru|visakhapatnam|bhubaneswar|patna|ranchi|madhya pradesh|maharashtra|telangana|karnataka|tamil nadu|rajasthan|gujarat|kerala|haryana|uttar pradesh|west bengal|odisha|punjab').split('|'));
 const usStates = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' '));
 const usNames = new Set('alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|district of columbia'.split('|'));
@@ -23,6 +47,24 @@ function localLocation(location, country) {
   return normalized.some(part => ['united states', 'united states of america', 'usa', 'u.s.', 'us'].includes(part))
     || (parts.length > 1 && parts.at(-1) !== 'IN' && usStates.has(parts.at(-1)))
     || (normalized.at(-1) !== 'georgia' && usNames.has(normalized.at(-1)));
+}
+
+function logoDomain(row, company) {
+  const values = [row.company?.domain, row.company?.website, row.companyDomain, row.companyWebsite,
+    curatedCompanyDomains.get(company.trim().toLowerCase())];
+  for (const value of values) {
+    if (typeof value !== 'string' || !value.trim()) continue;
+    try {
+      const input = value.trim();
+      const url = new URL(input.includes('://') ? input : `https://${input}`);
+      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) continue;
+      const domain = url.hostname.replace(/^www\./i, '');
+      if (/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(domain)) return domain;
+    } catch {
+      continue;
+    }
+  }
+  return '';
 }
 
 function dateOnly(value) {
@@ -59,11 +101,13 @@ export function selectJobs(rows, config) {
     if (config.type === 'entry-level' && (internship.test(row.title) || senior.test(row.title))) continue;
     if (config.country === 'US' && config.type === 'entry-level' && !graduate.test(row.title)) continue;
     const date = dateOnly(row.publishedDate ?? row.postedAt ?? row.dates?.published);
-    const company = typeof row.company === 'string' ? row.company : row.company?.name;
+    const companyName = typeof row.company === 'string' ? row.company : row.company?.name;
+    const company = typeof companyName === 'string' ? companyName.trim() : '';
     const job = {
       id,
       title: row.title.trim(),
-      company: typeof company === 'string' ? company.trim() : '',
+      company,
+      logoDomain: logoDomain(row, company),
       location: locations.join(' / '),
       date,
       recency: date || dateOnly(row.updatedAt),
@@ -133,6 +177,7 @@ export function render(config, jobs, repository) {
     homeUrl: track(site, config, 'pages'),
     browseUrl: track(config.destination, config, 'pages'),
     resumeUrl: track(`${site}/resume`, config, 'pages'),
+    agentGuideUrl: track(`${site}/agent#connect`, config, 'pages'),
     jobUrl: job => track(job.url, config, 'pages'),
   });
   return { readme, page };

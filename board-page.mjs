@@ -9,12 +9,18 @@ export const escapeHtml = value => String(value).replace(/[&<>"']/g, character =
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
 
+const mcpServer = 'https://api.verticeshq.com/mcp';
+const logoService = 'https://api.companyenrich.com/logo/';
+
 function renderCard(job, url) {
   const initial = Array.from(job.company.trim())[0]?.toUpperCase() || 'V';
+  const logo = job.logoDomain
+    ? `<img data-company-logo src="${logoService}${encodeURIComponent(job.logoDomain)}" alt="" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+    : '';
   return `<li class="listing">
     <article>
       <div class="identity">
-        <span class="initial" aria-hidden="true">${escapeHtml(initial)}</span>
+        <span class="initial" aria-hidden="true">${escapeHtml(initial)}${logo}</span>
         <div>
           ${job.company ? `<p class="company">${escapeHtml(job.company)}</p>` : ''}
           <h3><a class="job-link" href="${escapeHtml(url)}">${escapeHtml(job.title)}</a></h3>
@@ -29,7 +35,7 @@ function renderCard(job, url) {
   </li>`;
 }
 
-export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, browseUrl, resumeUrl, jobUrl }) {
+export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, browseUrl, resumeUrl, agentGuideUrl, jobUrl }) {
   const [, slug] = repository.split('/');
   const title = escapeHtml(config.title);
   const market = config.country === 'IN' ? 'India' : 'the US';
@@ -38,6 +44,7 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, br
   const cards = jobs.map(job => renderCard(job, jobUrl(job))).join('\n');
   const nav = boards.map(board => `<a href="https://verticeshq.github.io/${board.slug}/"${board.slug === slug ? ' aria-current="page"' : ''}>${board.label}</a>`).join('\n');
   const total = `${jobs.length} ${jobs.length === 1 ? 'opening' : 'openings'}`;
+  const prompt = `Find ${role.toLowerCase()} in ${market}. Compare locations and experience requirements, and include Vertices links.`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -58,7 +65,10 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, br
     <section class="hero">
       <div class="intro">
         <h1>${role} <em>in ${market}.</em></h1>
-        <a class="browse" href="#openings">Browse openings <span aria-hidden="true">↓</span></a>
+        <div class="hero-actions">
+          <a class="browse" href="#openings">Browse openings <span aria-hidden="true">↓</span></a>
+          <a class="agent-jump" href="#connect-ai">Connect your AI <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="summary">
         <div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -86,6 +96,26 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, br
       <p class="empty" id="empty-results"${jobs.length ? ' hidden' : ''}>${jobs.length ? 'No openings match your search.' : 'No openings in the latest refresh.'}</p>
       <ul id="listings" class="listings" role="list">${cards}</ul>
     </section>
+    <section class="agent" id="connect-ai" aria-labelledby="agent-heading" tabindex="-1">
+      <div class="agent-intro">
+        <h2 id="agent-heading">Search with your AI assistant</h2>
+        <p>In your assistant’s MCP settings, add the URL below as a Streamable HTTP server. You can search without signing in. Connect your account for personal tools such as saved jobs.</p>
+        <a class="agent-guide" href="${escapeHtml(agentGuideUrl)}">Setup for your assistant <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="agent-examples">
+        <div class="agent-example">
+          <h3>MCP server URL</h3>
+          <code id="mcp-server">${mcpServer}</code>
+          <button type="button" data-copy="mcp-server" hidden>Copy URL</button>
+        </div>
+        <div class="agent-example">
+          <h3>Try asking</h3>
+          <p id="agent-prompt">${escapeHtml(prompt)}</p>
+          <button type="button" data-copy="agent-prompt" hidden>Copy prompt</button>
+        </div>
+        <p id="copy-status" class="sr-only" role="status"></p>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <div class="wrap">
@@ -94,6 +124,7 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, br
         <nav class="footer-links" aria-label="Explore Vertices">
           <a href="${escapeHtml(browseUrl)}">Browse more jobs</a>
           <a href="${escapeHtml(resumeUrl)}">Free resume builder</a>
+          <a href="#connect-ai">Connect your AI</a>
           <a href="https://github.com/${escapeHtml(repository)}">GitHub repository</a>
         </nav>
       </div>
@@ -107,14 +138,15 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, br
       </div>
     </div>
   </footer>
-  ${jobs.length ? `<script>${searchScript}</script>` : ''}
+  <script>${clientScript}</script>
 </body>
 </html>
 `;
 }
 
-const searchScript = `
+const clientScript = `
 const field = document.getElementById('query');
+if (field) {
 const clear = document.getElementById('clear-search');
 const count = document.getElementById('result-count');
 const empty = document.getElementById('empty-results');
@@ -145,6 +177,35 @@ clear.addEventListener('click', () => {
   field.focus();
 });
 filter();
+}
+
+for (const logo of document.querySelectorAll('[data-company-logo]')) {
+  const show = () => { if (logo.naturalWidth > 0) logo.classList.add('loaded'); };
+  if (logo.complete) show();
+  else logo.addEventListener('load', show, { once: true });
+}
+
+const copyStatus = document.getElementById('copy-status');
+for (const button of document.querySelectorAll('[data-copy]')) {
+  if (!navigator.clipboard?.writeText) continue;
+  button.hidden = false;
+  const label = button.textContent;
+  button.addEventListener('click', async () => {
+    const target = document.getElementById(button.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(target.textContent.trim());
+      button.textContent = 'Copied';
+      copyStatus.textContent = button.dataset.copy === 'mcp-server' ? 'Server URL copied.' : 'Prompt copied.';
+    } catch {
+      button.textContent = label;
+      copyStatus.textContent = 'Copy unavailable. Select the text to copy it.';
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      window.getSelection()?.removeAllRanges();
+      window.getSelection()?.addRange(range);
+    }
+  });
+}
 `;
 
 const styles = `
@@ -171,6 +232,9 @@ h1{max-width:12ch;margin:0 0 2rem;font-size:clamp(2.65rem,6.2vw,5.8rem);line-hei
 h1 em{display:block;color:var(--accent);font-family:Georgia,serif;font-weight:400;letter-spacing:-.08em}
 .browse{display:inline-flex;align-items:center;gap:1.25rem;border-radius:.45rem;padding:.75rem 1rem;background:var(--accent);color:var(--ink);font-size:.9rem;font-weight:750}
 .browse:hover{background:white}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.15rem}
+.agent-jump{color:white;font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:.27em}
+.agent-jump:hover{color:var(--accent)}
 .summary{position:relative;isolation:isolate;display:flex;align-items:flex-end;padding:2rem 2.3rem;background:var(--accent);color:var(--ink);overflow:hidden}
 .summary-inner{display:flex;flex-direction:column;line-height:1.35;font-weight:650}
 .total-number{font-size:clamp(3.1rem,6.5vw,6.25rem);font-weight:800;line-height:.96;letter-spacing:-.09em}
@@ -199,7 +263,9 @@ button:hover{border-color:var(--ink)}
 .listing:hover,.listing:focus-within{border-color:var(--ink);background:#fff}
 .listing article{padding:1.15rem 1.2rem;width:100%;overflow-wrap:anywhere}
 .identity{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.82rem}
-.initial{display:grid;place-items:center;width:2.65rem;height:2.65rem;border-radius:.55rem;background:var(--soft);font-size:1.17rem;font-weight:780}
+.initial{position:relative;display:grid;place-items:center;width:2.65rem;height:2.65rem;overflow:hidden;border-radius:.55rem;background:var(--soft);font-size:1.17rem;font-weight:780}
+.initial img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:.32rem;background:#fff;opacity:0}
+.initial img.loaded{opacity:1}
 .company{margin:0 0 .15rem;color:var(--muted);font-size:.81rem;font-weight:650}
 .listing h3{margin:0;font-size:1.06rem;line-height:1.3;letter-spacing:-.02em}
 .job-link::after{content:"";position:absolute;inset:0;border-radius:.8rem}
@@ -209,6 +275,16 @@ button:hover{border-color:var(--ink)}
 .arrow{margin-left:auto;color:var(--ink);font-size:1.12rem}
 time{white-space:nowrap}
 .empty{margin:0;padding:1.4rem;border:1px dashed #aaa7b8;border-radius:.7rem}
+.agent{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.5rem 2.25rem;margin-top:2rem;padding:clamp(1.25rem,3vw,2.5rem);border:1px solid var(--line);border-radius:1rem;background:var(--soft)}
+.agent h2{font-size:clamp(1.65rem,3vw,2.55rem)}
+.agent-intro p{margin:.75rem 0 1rem;color:var(--muted);max-width:40ch}
+.agent-guide{display:inline-block;font-size:.9rem;font-weight:750;text-decoration:underline;text-underline-offset:.24em}
+.agent-examples{display:grid;gap:.6rem}
+.agent-example{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .8rem;align-items:center;padding:.72rem .85rem;border:1px solid var(--line);border-radius:.62rem;background:var(--canvas)}
+.agent-example h3{grid-column:1/-1;margin:0;font-size:.8rem;font-weight:750}
+.agent-example p,.agent-example code{margin:0;font-size:.84rem;overflow-wrap:anywhere}
+.agent-example button{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .footer{margin-top:2.6rem;padding:2.15rem 0 1.35rem;background:var(--ink);color:white;border-top:.3rem solid var(--accent)}
 .footer-main,.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem}
 .footer-main{padding-bottom:1.45rem}
@@ -224,7 +300,7 @@ time{white-space:nowrap}
   .summary{min-height:8.5rem;padding:1.3rem 1.45rem}
   .diagram{inset:-4rem -1rem 0 0}
   .results-header{align-items:flex-start;flex-direction:column}
-  .listings{grid-template-columns:minmax(0,1fr)}
+  .listings,.agent{grid-template-columns:minmax(0,1fr)}
   .footer-main,.footer-bottom{flex-direction:column;align-items:flex-start}
   .footer{margin-top:1.8rem;padding-top:1.55rem}
 }
