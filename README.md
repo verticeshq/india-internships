@@ -47,4 +47,4 @@ This shortlist is refreshed automatically every six hours.
 | iTeach | [Recruitment Intern](https://www.verticeshq.com/jobs/search?jobId=2241701215&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) | Pune | 2026-12-01 |
 | ClickPost | [AI Product Management Intern](https://www.verticeshq.com/jobs/search?jobId=2317315554&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) | Bengaluru | 2026-12-01 |
 
-<!-- Pages build: f4d7f016880d3230b39567189f80aa5d03abc12f498881e990fa291fdcafaa05 -->
+<!-- Pages build: 08acd3e10f58cd9399fe139e8e32e1bad0012ecc6a2f587c11385f76311b2e46 -->
