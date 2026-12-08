@@ -177,7 +177,7 @@ function renderReadme(config, jobs, pages, slug) {
     `[![Vertices](${readmeLogo})](${track(site, config, 'readme')})`, '',
     `# ${config.title}`, '',
     intro, '',
-    `**${openingCount} in the latest refresh** · Updates every six hours`, '',
+    `**${openingCount} in the latest refresh** · Updates every hour`, '',
     `[Browse the job board](${pages}) · [Explore on Vertices](${track(config.destination, config, 'readme')}) · [Connect your AI](${track(`${site}/agent#connect`, config, 'readme')})`, '',
     `**More boards** · ${related}`, '',
   ].join('\n') + '\n';

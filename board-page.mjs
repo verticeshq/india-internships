@@ -92,7 +92,7 @@ export function renderBoardPage({
       <div class="results-header">
         <div>
           <h2 id="openings" tabindex="-1">Open roles</h2>
-          <p id="result-count" role="status">${total} · Refreshes every six hours</p>
+          <p id="result-count" role="status">${total} · Refreshes every hour</p>
           <a class="readme-link" href="${escapeHtml(readmeUrl)}">${olderLabel} <span aria-hidden="true">↗</span></a>
         </div>
         ${jobs.length ? `<div class="search" hidden>
