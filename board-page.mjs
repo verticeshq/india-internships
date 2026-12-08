@@ -96,14 +96,17 @@ export function renderBoardPage({
           <a class="readme-link" href="${escapeHtml(readmeUrl)}">${olderLabel} <span aria-hidden="true">↗</span></a>
         </div>
         ${jobs.length ? `<div class="search" hidden>
-          <label for="query">Search openings</label>
+          <label for="query">${totalCount > jobs.length ? `Search the latest ${count.format(jobs.length)} openings` : 'Search openings'}</label>
           <div class="search-input">
             <input id="query" type="search" placeholder="Role, company, or location" autocomplete="off" aria-controls="listings">
             <button type="button" id="clear-search" hidden>Clear</button>
           </div>
         </div>` : ''}
       </div>
-      <p class="empty" id="empty-results"${jobs.length ? ' hidden' : ''}>${jobs.length ? 'No openings match your search.' : 'No openings in the latest refresh.'}</p>
+      <div class="empty" id="empty-results"${jobs.length ? ' hidden' : ''}>
+        <p>${jobs.length ? 'No matches in these listings.' : 'No openings in the latest refresh.'}</p>
+        <a class="readme-link" href="${escapeHtml(browseUrl)}">Search all jobs on Vertices <span aria-hidden="true">↗</span></a>
+      </div>
       <ul id="listings" class="listings" role="list">${cards}</ul>
     </section>
     <section class="agent" id="connect-ai" aria-labelledby="agent-heading" tabindex="-1">
@@ -286,6 +289,7 @@ button:hover{border-color:var(--ink)}
 .arrow{margin-left:auto;color:var(--ink);font-size:1.12rem}
 time{white-space:nowrap}
 .empty{margin:0;padding:1.4rem;border:1px dashed #aaa7b8;border-radius:.7rem}
+.empty p{margin:0}
 .agent{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.5rem 2.25rem;margin-top:2rem;padding:clamp(1.25rem,3vw,2.5rem);border:1px solid var(--line);border-radius:1rem;background:var(--soft)}
 .agent h2{font-size:clamp(1.65rem,3vw,2.55rem)}
 .agent-intro p{margin:.75rem 0 1rem;color:var(--muted);max-width:40ch}

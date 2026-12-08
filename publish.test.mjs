@@ -169,6 +169,8 @@ test('an oversized README says how many listings it shows', () => {
     const { readme } = render({ title: 'Entry-level jobs in India', country: 'IN', type: 'entry-level', destination: 'https://www.verticeshq.com/x' }, rows, 'verticeshq/india-entry-level-jobs');
     assert.ok(Buffer.byteLength(readme) <= 500 * 1024);
     assert.match(readme, /Showing the newest [\d,]+ of 3,000 listings/);
+    assert.match(readme, /\[Browse all openings on Vertices\]\(https:\/\/www\.verticeshq\.com\/x\?/);
+    assert.ok(readme.indexOf('Showing the newest') < readme.indexOf('## Browse by category'));
     assert.match(warnings.join(), /README truncated/);
   } finally { console.warn = warn; }
 });
@@ -179,8 +181,8 @@ test('README groups listings by category with stats, work model and fresh marker
     mk('3', 'Finance and Investment', 'On-site', '2026-12-07'), mk('4', 'Other', '', '2026-12-01')];
   const { readme } = render({ title: 'US internships', country: 'US', type: 'internship', destination: 'https://www.verticeshq.com/x' }, jobs, 'verticeshq/us-internships');
   assert.match(readme, /^### Engineering - Software$/m);
-  assert.match(readme, /\[Engineering - Software\]\(#engineering---software\) · 2/);
-  assert.match(readme, /\[Finance and Investment\]\(#finance-and-investment\) · 1/);
+  assert.match(readme, /\[Engineering - Software\]\(#readme-category-engineering-software\) · 2/);
+  assert.match(readme, /\[Finance and Investment\]\(#readme-category-finance-and-investment\) · 1/);
   assert.ok(readme.indexOf('### Engineering - Software') < readme.indexOf('### Finance and Investment'));
   assert.ok(readme.indexOf('### Finance and Investment') < readme.indexOf('### Other'));
   assert.match(readme, /Openings-4-/);
@@ -188,4 +190,40 @@ test('README groups listings by category with stats, work model and fresh marker
   assert.doesNotMatch(readme, /Top hiring companies/);
   assert.match(readme, /\| Company \| Role \| Location \| Work model \| Posted \| Apply \|/);
   assert.match(readme, /\| Acme \| \*\*Role 4\*\* .*\| — \|/);
+});
+
+test('category variants share a single directory entry and a named anchor', () => {
+  const config = { title: 'US new-grad', country: 'US', type: 'entry-level', destination: 'https://www.verticeshq.com/jobs/search' };
+  const categories = ['Legal, Risk and Compliance', 'Legal Risk and Compliance', 'Marketing', 'marketing', 'A&B', 'AB'];
+  const jobs = selectJobs(categories.map((category, i) =>
+    row(String(i), 'Role ' + i, ['United States'], { category })), config);
+  const { readme } = render(config, jobs, 'verticeshq/us-new-grad-jobs');
+  const links = [...readme.matchAll(/\]\(#(readme-category-[^)]+)\) · (\d+)/g)]
+    .map(([, id, count]) => [id, Number(count)]);
+  const anchors = [...readme.matchAll(/<a name="(readme-category-[^"]+)"><\/a>/g)].map(([, id]) => id);
+  assert.deepEqual(links.map(([id]) => id), anchors);
+  assert.equal(new Set(anchors).size, 4);
+  assert.equal(links.find(([id]) => id === 'readme-category-legal-risk-and-compliance')[1], 2);
+  assert.equal(links.find(([id]) => id === 'readme-category-marketing')[1], 2);
+});
+
+test('date-only freshness uses today and yesterday in UTC and excludes future dates', () => {
+  const config = { title: 'US internships', country: 'US', type: 'internship', destination: 'https://www.verticeshq.com/jobs/search' };
+  const jobs = selectJobs(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09'].map((publishedDate, i) =>
+    row(String(i), 'Intern ' + i, ['United States'], { publishedDate })), config);
+  const { readme } = render(config, jobs, 'verticeshq/us-internships', new Date('2026-12-08T12:00:00Z'));
+  assert.match(readme, /Posted_today_or_yesterday-2-/);
+  assert.equal((readme.match(/🆕/g) ?? []).length, 2);
+  assert.doesNotMatch(readme.split('\n').find(line => line.includes('Intern 3')), /🆕/);
+});
+
+test('Pages labels the 50-job search and links to the full board in the empty state', () => {
+  const config = { title: 'US internships', country: 'US', type: 'internship', destination: 'https://www.verticeshq.com/jobs/search' };
+  const jobs = selectJobs(Array.from({ length: 51 }, (_, i) =>
+    row(String(i), 'Intern ' + i, ['United States'])), config);
+  const { page } = render(config, jobs, 'verticeshq/us-internships');
+  assert.match(page, /Search the latest 50 openings/);
+  assert.match(page, /No matches in these listings\./);
+  assert.match(page, /Search all jobs on Vertices/);
+  assert.equal((page.match(/class="listing"/g) ?? []).length, 50);
 });
