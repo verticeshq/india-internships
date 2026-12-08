@@ -1,4 +1,4 @@
-const boards = [
+export const boards = [
   { slug: 'india-internships', label: 'India internships' },
   { slug: 'india-entry-level-jobs', label: 'India entry-level' },
   { slug: 'us-internships', label: 'US internships' },

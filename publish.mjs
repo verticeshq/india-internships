@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { escapeHtml as html, renderBoardPage } from './board-page.mjs';
+import { boards, escapeHtml as html, renderBoardPage } from './board-page.mjs';
 
 const api = 'https://api.verticeshq.com';
 const site = 'https://www.verticeshq.com';
@@ -162,16 +162,27 @@ const md = value => html(value).replace(/[\\|\x5b\x5d`*_]/g, '\\$&').replace(/\s
 
 const readmeFingerprint = hash => `\n<!-- Pages build: ${hash} -->\n`;
 const fingerprintBytes = Buffer.byteLength(readmeFingerprint('0'.repeat(64)));
+const readmeLogo = 'https://raw.githubusercontent.com/verticeshq/india-internships/main/board-assets/vertices-logo.svg';
+const readmeCount = new Intl.NumberFormat('en-US');
 
-function renderReadme(config, jobs, pages) {
+function renderReadme(config, jobs, pages, slug) {
   const knownDates = jobs.some(job => job.date);
   const columns = knownDates
-    ? '| Company | Role | Location | Posted |\n| --- | --- | --- | --- |\n'
-    : '| Company | Role | Location |\n| --- | --- | --- |\n';
+    ? '| Role | Company | Location | Posted |\n| --- | --- | --- | --- |\n'
+    : '| Role | Company | Location |\n| --- | --- | --- |\n';
+  const intro = config.type === 'internship'
+    ? 'Browse internships and co-ops for students and recent graduates.'
+    : 'Browse openings for recent graduates and people starting their careers.';
+  const related = boards.filter(board => board.slug !== slug)
+    .map(board => `[${board.label}](https://github.com/verticeshq/${board.slug})`).join(' · ');
+  const openingCount = `${readmeCount.format(jobs.length)} ${jobs.length === 1 ? 'opening' : 'openings'}`;
   const heading = [
+    `[![Vertices](${readmeLogo})](${track(site, config, 'readme')})`, '',
     `# ${config.title}`, '',
-    `[Open the job board](${pages}) · [Browse on Vertices](${track(config.destination, config, 'readme')})`, '',
-    'Listings refresh automatically every six hours.', '',
+    intro, '',
+    `**${openingCount} in the latest refresh** · Updates every six hours`, '',
+    `[Browse the job board](${pages}) · [Explore on Vertices](${track(config.destination, config, 'readme')}) · [Connect your AI](${track(`${site}/agent#connect`, config, 'readme')})`, '',
+    `**More boards** · ${related}`, '',
   ].join('\n') + '\n';
 
   if (!jobs.length)
@@ -184,7 +195,7 @@ function renderReadme(config, jobs, pages) {
   let olderCount = 0;
 
   for (const [index, job] of jobs.entries()) {
-    const row = `| ${md(job.company || '—')} | [${md(job.title)}](${track(job.url, config, 'readme')}) | ${md(job.location)} |${knownDates ? ` ${job.date || '—'} |` : ''}\n`;
+    const row = `| [${md(job.title)}](${track(job.url, config, 'readme')}) | ${md(job.company || '—')} | ${md(job.location)} |${knownDates ? ` ${job.date || '—'} |` : ''}\n`;
     const entry = index === pageLimit ? older + row : row;
     const length = Buffer.byteLength(entry);
     if (bytes + length > githubReadmeLimitBytes) break;
@@ -199,7 +210,7 @@ function renderReadme(config, jobs, pages) {
 export function render(config, jobs, repository) {
   const [, slug] = repository.split('/');
   const pages = `https://verticeshq.github.io/${slug}/`;
-  const { readme, olderCount } = renderReadme(config, jobs, pages);
+  const { readme, olderCount } = renderReadme(config, jobs, pages, slug);
   const readmeUrl = `https://github.com/${repository}/blob/main/README.md`;
   const page = renderBoardPage({
     config, jobs: jobs.slice(0, pageLimit), repository, pageUrl: pages,
