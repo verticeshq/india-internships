@@ -4,7 +4,7 @@
 
 Browse internships and co-ops for students and recent graduates.
 
-**225 openings in the latest refresh** · Updates every six hours
+**225 openings in the latest refresh** · Updates every hour
 
 [Browse the job board](https://verticeshq.github.io/india-internships/) · [Explore on Vertices](https://www.verticeshq.com/internship-jobs?utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) · [Connect your AI](https://www.verticeshq.com/agent?utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme#connect)
 
@@ -245,4 +245,4 @@ Browse internships and co-ops for students and recent graduates.
 | **Product Growth &amp; Community - Intern** | Niyo | Bengaluru | 9 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=1009103381&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
 | **Events Marketing Intern** | Xoxoday | Bengaluru | 9 Nov 2026 | [View job ↗](https://www.verticeshq.com/jobs/search?jobId=8139402797&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
 
-<!-- Pages build: 364a9fd7a56106cd874646936fac58cee1a189b9b3daede0daa3a2f8a9fb1a15 -->
+<!-- Pages build: 6a21ed516440504c95e6064be37ee26677372fe9859666be30e3b3db2e61f309 -->
