@@ -1,0 +1,53 @@
+name: Publish Vertices job board
+
+on:
+  workflow_call:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the shared generator
+        if: github.repository != 'verticeshq/india-internships'
+        uses: actions/checkout@v4
+        with:
+          repository: verticeshq/india-internships
+          ref: main
+          path: .board-generator
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate the board
+        run: |
+          generator=publish.mjs
+          if [ -f .board-generator/publish.mjs ]; then
+            generator=.board-generator/publish.mjs
+          fi
+          node "$generator"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Deploy the board
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Update the README
+        run: |
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Refresh curated job listings"
+          git push origin HEAD:main
