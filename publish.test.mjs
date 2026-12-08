@@ -178,12 +178,14 @@ test('README groups listings by category with stats, work model and fresh marker
   const jobs = [mk('1', 'Engineering - Software', 'Remote', '2026-12-08'), mk('2', 'Engineering - Software', 'Hybrid', '2026-12-01', 'Beta'),
     mk('3', 'Finance and Investment', 'On-site', '2026-12-07'), mk('4', 'Other', '', '2026-12-01')];
   const { readme } = render({ title: 'US internships', country: 'US', type: 'internship', destination: 'https://www.verticeshq.com/x' }, jobs, 'verticeshq/us-internships');
-  assert.match(readme, /<h3>Engineering - Software \(2\)<\/h3>/);
-  assert.ok(readme.indexOf('Engineering - Software (2)') < readme.indexOf('Finance and Investment (1)'));
-  assert.ok(readme.indexOf('Finance and Investment (1)') < readme.indexOf('>Other (1)<'));
+  assert.match(readme, /^### Engineering - Software$/m);
+  assert.match(readme, /\[Engineering - Software\]\(#engineering---software\) · 2/);
+  assert.match(readme, /\[Finance and Investment\]\(#finance-and-investment\) · 1/);
+  assert.ok(readme.indexOf('### Engineering - Software') < readme.indexOf('### Finance and Investment'));
+  assert.ok(readme.indexOf('### Finance and Investment') < readme.indexOf('### Other'));
   assert.match(readme, /Openings-4-/);
   assert.match(readme, /🏠 Remote/); assert.match(readme, /🔀 Hybrid/); assert.match(readme, /🏢 On-site/);
-  assert.match(readme, /## Top hiring companies/);
+  assert.doesNotMatch(readme, /Top hiring companies/);
   assert.match(readme, /\| Company \| Role \| Location \| Work model \| Posted \| Apply \|/);
   assert.match(readme, /\| Acme \| \*\*Role 4\*\* .*\| — \|/);
 });

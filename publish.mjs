@@ -166,8 +166,6 @@ const workModels = new Map([
   ['remote', '🏠 Remote'], ['hybrid', '🔀 Hybrid'], ['on-site', '🏢 On-site'], ['onsite', '🏢 On-site'], ['flexible', '🔀 Flexible'],
 ]);
 const readmeDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const openCategories = 6;
-const topCompanies = 10;
 
 function categoryOrder(jobs) {
   const groups = new Map();
@@ -189,7 +187,6 @@ function renderReadme(config, jobs, pages, slug, now = new Date()) {
     : 'Openings for recent graduates and people starting their careers.';
   const related = boards.filter(board => board.slug !== slug)
     .map(board => `[${board.label}](https://github.com/verticeshq/${board.slug})`).join(' · ');
-  const countOf = count => `${readmeCount.format(count)} ${count === 1 ? 'opening' : 'openings'}`;
   const companyCount = new Set(jobs.map(job => job.company).filter(Boolean)).size;
   const newCount = jobs.filter(fresh).length;
   const part = value => encodeURIComponent(String(value).replaceAll('-', '--')).replaceAll('%20', '_');
@@ -221,20 +218,22 @@ function renderReadme(config, jobs, pages, slug, now = new Date()) {
   };
   const tableHead = '| Company | Role | Location | Work model | Posted | Apply |\n| --- | --- | --- | --- | ---: | :---: |\n';
 
-  const leaders = [...jobs.reduce((map, job) => map.set(job.company, (map.get(job.company) ?? 0) + 1), new Map())]
-    .filter(([company]) => company).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, topCompanies);
-  const leaderLines = leaders.length
-    ? '## Top hiring companies\n\n' + leaders.map(([company, count], i) => `${i + 1}. **${md(company)}** · ${countOf(count)}`).join('\n') + '\n\n'
-    : '';
+  // GitHub turns every heading into an anchor: lower-case, punctuation dropped, spaces to hyphens.
+  const anchor = name => name.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+  const heading_ = name => name.replace(/\s+/g, ' ').trim();
+  const columnsPerRow = 3;
   // Keep the newest listings that fit under GitHub's README limit, then group them by category.
   const assemble = included => {
     const groups = categoryOrder(included);
-    const directory = groups.map(([name, items]) => `**${md(name)}** ${items.length}`).join(' · ');
-    const lines = [heading, leaderLines, '## Browse by category\n\n' + directory + '\n\n'];
-    for (const [index, [name, items]] of groups.entries()) {
-      lines.push(`<details${index < openCategories ? ' open' : ''}>\n<summary><h3>${html(name)} (${items.length})</h3></summary>\n\n${tableHead}`);
+    const cells = groups.map(([name, items]) => `[${md(heading_(name))}](#${anchor(heading_(name))}) · ${items.length}`);
+    while (cells.length % columnsPerRow) cells.push('');
+    const directory = ['| Jump to a category | | |', '| --- | --- | --- |'];
+    for (let i = 0; i < cells.length; i += columnsPerRow) directory.push(`| ${cells.slice(i, i + columnsPerRow).join(' | ')} |`);
+    const lines = [heading, '## Browse by category\n\n' + directory.join('\n') + '\n\n'];
+    for (const [name, items] of groups) {
+      lines.push(`### ${heading_(name)}\n\n${readmeCount.format(items.length)} ${items.length === 1 ? 'listing' : 'listings'} · [Back to categories ↑](#browse-by-category)\n\n${tableHead}`);
       for (const job of items) lines.push(rowOf(job));
-      lines.push('\n</details>\n\n');
+      lines.push('\n');
     }
     return lines.join('');
   };
