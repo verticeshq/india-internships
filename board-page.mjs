@@ -35,7 +35,10 @@ function renderCard(job, url) {
   </li>`;
 }
 
-export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, browseUrl, resumeUrl, agentGuideUrl, jobUrl }) {
+export function renderBoardPage({
+  config, jobs, repository, pageUrl, totalCount, olderCount, readmeUrl,
+  homeUrl, browseUrl, resumeUrl, agentGuideUrl, jobUrl,
+}) {
   const [, slug] = repository.split('/');
   const title = escapeHtml(config.title);
   const market = config.country === 'IN' ? 'India' : 'the US';
@@ -43,7 +46,13 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, br
   const companies = new Set(jobs.map(job => job.company.trim().toLowerCase()).filter(Boolean)).size;
   const cards = jobs.map(job => renderCard(job, jobUrl(job))).join('\n');
   const nav = boards.map(board => `<a href="https://verticeshq.github.io/${board.slug}/"${board.slug === slug ? ' aria-current="page"' : ''}>${board.label}</a>`).join('\n');
-  const total = `${jobs.length} ${jobs.length === 1 ? 'opening' : 'openings'}`;
+  const count = new Intl.NumberFormat('en-US');
+  const total = totalCount > jobs.length
+    ? `Showing the latest ${count.format(jobs.length)} of ${count.format(totalCount)} openings`
+    : `${jobs.length} ${jobs.length === 1 ? 'opening' : 'openings'}`;
+  const olderLabel = olderCount
+    ? `Browse ${count.format(olderCount)} older ${olderCount === 1 ? 'listing' : 'listings'} in the README`
+    : 'View the README';
   const prompt = `Find ${role.toLowerCase()} in ${market}. Compare locations and experience requirements, and include Vertices links.`;
   return `<!doctype html>
 <html lang="en">
@@ -74,7 +83,7 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, br
         <div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="summary-inner">
           <span class="total-number">${jobs.length}</span>
-          <span>${jobs.length === 1 ? 'opening' : 'openings'}${companies ? ` from ${companies} ${companies === 1 ? 'company' : 'companies'}` : ''}</span>
+          <span>${totalCount > jobs.length ? 'latest openings' : jobs.length === 1 ? 'opening' : 'openings'}${companies ? ` from ${companies} ${companies === 1 ? 'company' : 'companies'}` : ''}</span>
         </div>
       </div>
     </section>
@@ -84,6 +93,7 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, br
         <div>
           <h2 id="openings" tabindex="-1">Open roles</h2>
           <p id="result-count" role="status">${total} · Refreshes every six hours</p>
+          <a class="readme-link" href="${escapeHtml(readmeUrl)}">${olderLabel} <span aria-hidden="true">↗</span></a>
         </div>
         ${jobs.length ? `<div class="search" hidden>
           <label for="query">Search openings</label>
@@ -250,6 +260,7 @@ h1 em{display:block;color:var(--accent);font-family:Georgia,serif;font-weight:40
 .results-header{display:flex;align-items:end;justify-content:space-between;gap:1rem 1.5rem;margin-bottom:1.2rem}
 h2{margin:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;letter-spacing:-.07em}
 #result-count{margin:.4rem 0 0;color:var(--muted);font-size:.9rem}
+.readme-link{display:inline-block;margin-top:.45rem;font-size:.875rem;font-weight:650;text-decoration:underline;text-underline-offset:.22em}
 .search{width:min(100%,25rem)}
 .search label{display:block;margin-bottom:.34rem;font-size:.82rem;font-weight:700}
 .search-input{display:flex;gap:.35rem}

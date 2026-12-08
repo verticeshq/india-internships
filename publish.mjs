@@ -5,7 +5,8 @@ import { escapeHtml as html, renderBoardPage } from './board-page.mjs';
 
 const api = 'https://api.verticeshq.com';
 const site = 'https://www.verticeshq.com';
-const limit = 40;
+const pageLimit = 50;
+const githubReadmeLimitBytes = 500 * 1024;
 
 // The legacy curated feed includes company names without domains.
 const curatedCompanyDomains = new Map([
@@ -115,7 +116,7 @@ export function selectJobs(rows, config) {
     };
     if (!eligible.has(id) || eligible.get(id).recency < job.recency) eligible.set(id, job);
   }
-  return [...eligible.values()].sort((a, b) => b.recency.localeCompare(a.recency) || a.id.localeCompare(b.id)).slice(0, limit);
+  return [...eligible.values()].sort((a, b) => b.recency.localeCompare(a.recency) || a.id.localeCompare(b.id));
 }
 
 async function getJson(url, options) {
@@ -159,21 +160,52 @@ async function getJobs(config) {
 
 const md = value => html(value).replace(/[\\|\x5b\x5d`*_]/g, '\\$&').replace(/\s+/g, ' ');
 
+const readmeFingerprint = hash => `\n<!-- Pages build: ${hash} -->\n`;
+const fingerprintBytes = Buffer.byteLength(readmeFingerprint('0'.repeat(64)));
+
+function renderReadme(config, jobs, pages) {
+  const knownDates = jobs.some(job => job.date);
+  const columns = knownDates
+    ? '| Company | Role | Location | Posted |\n| --- | --- | --- | --- |\n'
+    : '| Company | Role | Location |\n| --- | --- | --- |\n';
+  const heading = [
+    `# ${config.title}`, '',
+    `[Open the job board](${pages}) · [Browse on Vertices](${track(config.destination, config, 'readme')})`, '',
+    'Listings refresh automatically every six hours.', '',
+  ].join('\n') + '\n';
+
+  if (!jobs.length)
+    return { readme: heading + 'No matching listings in the latest refresh.\n', olderCount: 0 };
+
+  const latest = '## Latest listings\n\n' + columns;
+  const older = '\n## Older listings\n\n' + columns;
+  const lines = [heading, latest];
+  let bytes = Buffer.byteLength(heading + latest) + fingerprintBytes;
+  let olderCount = 0;
+
+  for (const [index, job] of jobs.entries()) {
+    const row = `| ${md(job.company || '—')} | [${md(job.title)}](${track(job.url, config, 'readme')}) | ${md(job.location)} |${knownDates ? ` ${job.date || '—'} |` : ''}\n`;
+    const entry = index === pageLimit ? older + row : row;
+    const length = Buffer.byteLength(entry);
+    if (bytes + length > githubReadmeLimitBytes) break;
+    lines.push(entry);
+    bytes += length;
+    if (index >= pageLimit) olderCount++;
+  }
+
+  return { readme: lines.join(''), olderCount };
+}
+
 export function render(config, jobs, repository) {
   const [, slug] = repository.split('/');
   const pages = `https://verticeshq.github.io/${slug}/`;
-  const status = jobs.length ? '' : 'No matching listings in the latest refresh.';
-  const knownDates = jobs.some(job => job.date);
-  const readme = [
-    `# ${config.title}`, '',
-    `[Open the job board](${pages}) · [Browse on Vertices](${track(config.destination, config, 'readme')})`, '',
-    'This shortlist is refreshed automatically every six hours.', '',
-    ...(jobs.length ? [knownDates ? '| Company | Role | Location | Posted |' : '| Company | Role | Location |',
-      knownDates ? '| --- | --- | --- | --- |' : '| --- | --- | --- |',
-      ...jobs.map(job => `| ${md(job.company || '—')} | [${md(job.title)}](${track(job.url, config, 'readme')}) | ${md(job.location)} |${knownDates ? ` ${job.date || '—'} |` : ''}`)] : [status]), '',
-  ].join('\n');
+  const { readme, olderCount } = renderReadme(config, jobs, pages);
+  const readmeUrl = `https://github.com/${repository}/blob/main/README.md`;
   const page = renderBoardPage({
-    config, jobs, repository, pageUrl: pages,
+    config, jobs: jobs.slice(0, pageLimit), repository, pageUrl: pages,
+    totalCount: jobs.length,
+    olderCount,
+    readmeUrl: olderCount ? readmeUrl + '#older-listings' : readmeUrl,
     homeUrl: track(site, config, 'pages'),
     browseUrl: track(config.destination, config, 'pages'),
     resumeUrl: track(`${site}/resume`, config, 'pages'),
@@ -201,6 +233,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const hash = createHash('sha256').update(page);
   for (const logo of logos) hash.update(logo);
   const fingerprint = hash.digest('hex');
-  await writeFile('README.md', readme + `\n<!-- Pages build: ${fingerprint} -->\n`);
-  console.log(`Generated both boards with ${jobs.length} eligible listings.`);
+  await writeFile('README.md', readme + readmeFingerprint(fingerprint));
+  console.log(`Processed ${jobs.length} eligible listings. GitHub Pages shows up to ${pageLimit}.`);
 }
