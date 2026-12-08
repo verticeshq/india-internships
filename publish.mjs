@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { escapeHtml as html, renderBoardPage } from './board-page.mjs';
 
 const api = 'https://api.verticeshq.com';
 const site = 'https://www.verticeshq.com';
@@ -112,14 +113,11 @@ async function getJobs(config) {
   return rows;
 }
 
-const html = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const md = value => html(value).replace(/[\\|\x5b\x5d`*_]/g, '\\$&').replace(/\s+/g, ' ');
 
 export function render(config, jobs, repository) {
   const [, slug] = repository.split('/');
   const pages = `https://verticeshq.github.io/${slug}/`;
-  const repo = `https://github.com/${repository}`;
-  const title = html(config.title);
   const status = jobs.length ? '' : 'No matching listings in the latest refresh.';
   const knownDates = jobs.some(job => job.date);
   const readme = [
@@ -130,41 +128,11 @@ export function render(config, jobs, repository) {
       knownDates ? '| --- | --- | --- | --- |' : '| --- | --- | --- |',
       ...jobs.map(job => `| ${md(job.company || '—')} | [${md(job.title)}](${track(job.url, config, 'readme')}) | ${md(job.location)} |${knownDates ? ` ${job.date || '—'} |` : ''}`)] : [status]), '',
   ].join('\n');
-  const cards = jobs.map(job => `<li><article><p class="company">${html(job.company)}</p><h2>${html(job.title)}</h2><p class="meta">${html(job.location)}${job.date ? ' · ' + job.date : ''}</p><a href="${html(track(job.url, config, 'pages'))}">View on Vertices <span aria-hidden="true">↗</span></a></article></li>`).join('\n');
-  const page = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} | Vertices</title><meta name="description" content="${title} curated by Vertices. Browse fresh openings and view details on Vertices.">
-<link rel="canonical" href="${pages}">
-<style>
-:root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;color:#171b2c;background:#f6f7fb}*{box-sizing:border-box}
-body{margin:0}header,main{width:min(68rem,calc(100% - 2.5rem));margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0;border-bottom:1px solid #dce0ed}header a:first-child{font-size:1.25rem;font-weight:800}
-a{color:#3745ae;text-underline-offset:.22em}a:focus-visible,input:focus-visible{outline:3px solid #3745ae;outline-offset:3px}
-main{padding:3rem 0}h1{font-size:clamp(2rem,6vw,3.75rem);line-height:1.1;margin:0 0 1rem;letter-spacing:-.05em}.tools{margin:2rem 0 1.25rem}
-label{display:block;font-weight:600;margin-bottom:.35rem}input{width:min(28rem,100%);padding:.7rem 1rem;border:1px solid #a4aac0;border-radius:.55rem;font:inherit}
-ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:1rem}article{height:100%;background:white;border:1px solid #dce0ed;border-radius:.85rem;padding:1.15rem;overflow-wrap:anywhere}
-h2{font-size:1.11rem;line-height:1.35;margin:.25rem 0}.company{font-weight:650;margin:0;color:#484f68}.meta{font-size:.9rem;color:#505971;margin:.45rem 0 .9rem}
-</style></head><body>
-<header><a href="${html(track(config.destination, config, 'pages'))}">Vertices</a><a href="${repo}">GitHub</a></header>
-<main><h1>${title}</h1><a href="${html(track(config.destination, config, 'pages'))}">Browse all jobs on Vertices</a>
-${jobs.length ? '<div class="tools" hidden><label for="query">Search listings</label><input id="query" type="search" placeholder="Role, company, or location"></div>' : ''}
-<p id="status" aria-live="polite">${status || jobs.length + ' listings · Refreshed every six hours'}</p>
-<ul>${cards}</ul></main>
-<script>
-const input = document.querySelector('#query');
-if (input) {
-  const items = [...document.querySelectorAll('main li')];
-  input.closest('.tools').hidden = false;
-  input.addEventListener('input', () => {
-    const query = input.value.trim().toLowerCase();
-    let shown = 0;
-    for (const item of items) {
-      item.hidden = !item.textContent.toLowerCase().includes(query);
-      if (!item.hidden) shown++;
-    }
-    document.querySelector('#status').textContent = shown ? shown + ' listings' : 'No matching listings.';
+  const page = renderBoardPage({
+    config, jobs, repository, pageUrl: pages,
+    browseUrl: track(config.destination, config, 'pages'),
+    jobUrl: job => track(job.url, config, 'pages'),
   });
-}
-</script></body></html>\n`;
   return { readme, page };
 }
 

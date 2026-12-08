@@ -1,0 +1,204 @@
+const boards = [
+  { slug: 'india-internships', label: 'India internships' },
+  { slug: 'india-entry-level-jobs', label: 'India entry-level' },
+  { slug: 'us-internships', label: 'US internships' },
+  { slug: 'us-new-grad-jobs', label: 'US new-grad' },
+];
+
+export const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[character]);
+
+function renderCard(job, url) {
+  const initial = Array.from(job.company.trim())[0]?.toUpperCase() || 'V';
+  return `<li class="listing">
+    <article>
+      <div class="identity">
+        <span class="initial" aria-hidden="true">${escapeHtml(initial)}</span>
+        <div>
+          ${job.company ? `<p class="company">${escapeHtml(job.company)}</p>` : ''}
+          <h3><a class="job-link" href="${escapeHtml(url)}">${escapeHtml(job.title)}</a></h3>
+        </div>
+      </div>
+      <div class="details">
+        <span class="location">${escapeHtml(job.location)}</span>
+        ${job.date ? `<time datetime="${escapeHtml(job.date)}">${escapeHtml(job.date)}</time>` : ''}
+        <span class="arrow" aria-hidden="true">↗</span>
+      </div>
+    </article>
+  </li>`;
+}
+
+export function renderBoardPage({ config, jobs, repository, pageUrl, browseUrl, jobUrl }) {
+  const [, slug] = repository.split('/');
+  const title = escapeHtml(config.title);
+  const market = config.country === 'IN' ? 'India' : 'the US';
+  const role = config.type === 'internship' ? 'Internships' : config.country === 'IN' ? 'Entry-level jobs' : 'New-grad jobs';
+  const companies = new Set(jobs.map(job => job.company.trim().toLowerCase()).filter(Boolean)).size;
+  const cards = jobs.map(job => renderCard(job, jobUrl(job))).join('\n');
+  const nav = boards.map(board => `<a href="https://verticeshq.github.io/${board.slug}/"${board.slug === slug ? ' aria-current="page"' : ''}>${board.label}</a>`).join('\n');
+  const total = `${jobs.length} ${jobs.length === 1 ? 'opening' : 'openings'}`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191936">
+  <title>${title} | Vertices</title>
+  <meta name="description" content="Browse ${title} on the Vertices job board. Search listings by role, company, or location.">
+  <link rel="canonical" href="${escapeHtml(pageUrl)}">
+  <style>${styles}</style>
+</head>
+<body class="${config.country === 'US' ? 'us' : 'india'}">
+  <a class="skip" href="#openings">Skip to openings</a>
+  <header class="top wrap">
+    <a class="brand" href="${escapeHtml(browseUrl)}"><span class="brand-mark" aria-hidden="true"></span>Vertices</a>
+    <a class="repo-link" href="https://github.com/${escapeHtml(repository)}">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1>${role} <em>in ${market}.</em></h1>
+        <a class="browse" href="#openings">Browse openings <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="summary">
+        <div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="summary-inner">
+          <span class="total-number">${jobs.length}</span>
+          <span>${jobs.length === 1 ? 'opening' : 'openings'}${companies ? ` from ${companies} ${companies === 1 ? 'company' : 'companies'}` : ''}</span>
+        </div>
+      </div>
+    </section>
+    <nav class="boards" aria-label="Early-career job boards">${nav}</nav>
+    <section aria-labelledby="openings" class="results">
+      <div class="results-header">
+        <div>
+          <h2 id="openings" tabindex="-1">Open roles</h2>
+          <p id="result-count" role="status">${total} · Refreshes every six hours</p>
+        </div>
+        ${jobs.length ? `<div class="search" hidden>
+          <label for="query">Search openings</label>
+          <div class="search-input">
+            <input id="query" type="search" placeholder="Role, company, or location" autocomplete="off" aria-controls="listings">
+            <button type="button" id="clear-search" hidden>Clear</button>
+          </div>
+        </div>` : ''}
+      </div>
+      <p class="empty" id="empty-results"${jobs.length ? ' hidden' : ''}>${jobs.length ? 'No openings match your search.' : 'No openings in the latest refresh.'}</p>
+      <ul id="listings" class="listings" role="list">${cards}</ul>
+    </section>
+  </main>
+  <footer class="wrap"><a href="${escapeHtml(browseUrl)}">Explore more jobs on Vertices <span aria-hidden="true">↗</span></a></footer>
+  ${jobs.length ? `<script>${searchScript}</script>` : ''}
+</body>
+</html>
+`;
+}
+
+const searchScript = `
+const field = document.getElementById('query');
+const clear = document.getElementById('clear-search');
+const count = document.getElementById('result-count');
+const empty = document.getElementById('empty-results');
+const defaultStatus = count.textContent;
+const listings = Array.from(document.querySelectorAll('.listing'), item => ({
+  item, text: item.textContent.toLowerCase(),
+}));
+
+function filter() {
+  const terms = field.value.toLowerCase().trim().split(/\\s+/).filter(Boolean);
+  let visible = 0;
+  for (const { item, text } of listings) {
+    item.hidden = !terms.every(term => text.includes(term));
+    if (!item.hidden) visible++;
+  }
+  clear.hidden = !field.value;
+  empty.hidden = visible > 0;
+  count.textContent = terms.length
+    ? visible + (visible === 1 ? ' matching opening' : ' matching openings')
+    : defaultStatus;
+}
+
+field.closest('.search').hidden = false;
+field.addEventListener('input', filter);
+clear.addEventListener('click', () => {
+  field.value = '';
+  filter();
+  field.focus();
+});
+filter();
+`;
+
+const styles = `
+:root{color-scheme:light;--paper:#f7f5ee;--ink:#191936;--muted:#52526b;--line:#dcd8cc;--canvas:#fffefa;--accent:#d8f87a;--soft:#eef7d1;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper)}
+.us{--accent:#99e8ff;--soft:#e0f7fe}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #6455ef;outline-offset:4px}
+.wrap{width:min(72rem,calc(100% - 3.5rem));margin-inline:auto}
+.skip{position:absolute;top:.5rem;left:.75rem;z-index:10;padding:.65rem .9rem;background:var(--ink);color:white;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:5rem;gap:1rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font-size:1.4rem;font-weight:800;letter-spacing:-.05em}
+.brand-mark{width:1.25rem;height:1.25rem;background:var(--ink);clip-path:polygon(0 12%,26% 12%,50% 61%,74% 12%,100% 12%,61% 96%,39% 96%)}
+.repo-link{padding:.48rem .8rem;border:1px solid var(--line);border-radius:.5rem;font-size:.875rem;font-weight:650}
+.repo-link:hover,.boards a:hover{border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(15rem,1fr);min-height:22rem;border-radius:1.55rem;overflow:hidden;background:var(--ink);color:#fff}
+.intro{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(2rem,5vw,4.25rem)}
+h1{max-width:12ch;margin:0 0 2rem;font-size:clamp(2.65rem,6.2vw,5.8rem);line-height:.98;font-weight:750;letter-spacing:-.085em;overflow-wrap:normal}
+h1 em{display:block;color:var(--accent);font-family:Georgia,serif;font-weight:400;letter-spacing:-.08em}
+.browse{display:inline-flex;align-items:center;gap:1.25rem;border-radius:.45rem;padding:.75rem 1rem;background:var(--accent);color:var(--ink);font-size:.9rem;font-weight:750}
+.browse:hover{background:white}
+.summary{position:relative;isolation:isolate;display:flex;align-items:flex-end;padding:2rem 2.3rem;background:var(--accent);color:var(--ink);overflow:hidden}
+.summary-inner{display:flex;flex-direction:column;line-height:1.35;font-weight:650}
+.total-number{font-size:clamp(3.1rem,6.5vw,6.25rem);font-weight:800;line-height:.96;letter-spacing:-.09em}
+.diagram{position:absolute;inset:-3.5rem -4rem 2.3rem 0;z-index:-1;opacity:.23;transform:rotate(-12deg);pointer-events:none}
+.diagram i{position:absolute;width:11rem;height:11rem;border:.18rem solid var(--ink);border-radius:1.6rem;transform:rotate(45deg)}
+.diagram i:nth-child(1){top:0;right:2rem}
+.diagram i:nth-child(2){top:5.25rem;right:2rem}
+.diagram i:nth-child(3){top:2.625rem;right:7.25rem}
+.boards{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.35rem 0 0}
+.boards a{padding:.48rem .83rem;border:1px solid var(--line);border-radius:2rem;font-size:.875rem;font-weight:650}
+.boards [aria-current=page]{border-color:var(--ink);background:var(--ink);color:white}
+.results{padding:2.7rem 0 1rem}
+.results-header{display:flex;align-items:end;justify-content:space-between;gap:1rem 1.5rem;margin-bottom:1.2rem}
+h2{margin:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;letter-spacing:-.07em}
+#result-count{margin:.4rem 0 0;color:var(--muted);font-size:.9rem}
+.search{width:min(100%,25rem)}
+.search label{display:block;margin-bottom:.34rem;font-size:.82rem;font-weight:700}
+.search-input{display:flex;gap:.35rem}
+input,button{font:inherit;color:inherit}
+input{width:100%;min-width:0;padding:.67rem .8rem;border:1px solid #aaa7b8;border-radius:.55rem;background:var(--canvas)}
+input::placeholder{color:#626277}
+button{border:1px solid var(--line);border-radius:.55rem;background:var(--canvas);padding:.45rem .65rem;font-size:.875rem;font-weight:650;cursor:pointer}
+button:hover{border-color:var(--ink)}
+.listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none}
+.listing{position:relative;min-width:0;display:flex;border:1px solid var(--line);border-radius:.8rem;background:var(--canvas)}
+.listing:hover,.listing:focus-within{border-color:var(--ink);background:#fff}
+.listing article{padding:1.15rem 1.2rem;width:100%;overflow-wrap:anywhere}
+.identity{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.82rem}
+.initial{display:grid;place-items:center;width:2.65rem;height:2.65rem;border-radius:.55rem;background:var(--soft);font-size:1.17rem;font-weight:780}
+.company{margin:0 0 .15rem;color:var(--muted);font-size:.81rem;font-weight:650}
+.listing h3{margin:0;font-size:1.06rem;line-height:1.3;letter-spacing:-.02em}
+.job-link::after{content:"";position:absolute;inset:0;border-radius:.8rem}
+.job-link:focus-visible{outline:none}
+.job-link:focus-visible::after{outline:3px solid #6455ef;outline-offset:2px}
+.details{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .75rem;margin:.9rem 0 0 3.47rem;color:var(--muted);font-size:.8rem}
+.arrow{margin-left:auto;color:var(--ink);font-size:1.12rem}
+time{white-space:nowrap}
+.empty{margin:0;padding:1.4rem;border:1px dashed #aaa7b8;border-radius:.7rem}
+footer{padding:1.25rem 0 2rem;color:var(--muted);font-size:.875rem}
+footer a{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:44rem){
+  .wrap{width:calc(100% - 2rem)}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .intro{padding:2.15rem 1.45rem}
+  h1{margin-bottom:1.5rem}
+  .summary{min-height:8.5rem;padding:1.3rem 1.45rem}
+  .diagram{inset:-4rem -1rem 0 0}
+  .results-header{align-items:flex-start;flex-direction:column}
+  .listings{grid-template-columns:minmax(0,1fr)}
+}
+`;
