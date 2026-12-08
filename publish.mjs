@@ -114,7 +114,10 @@ export function selectJobs(rows, config) {
       title: row.title.trim(),
       company,
       logoDomain: logoDomain(row, company),
+      locationList: curated ? [...new Set(locations.map(location => location.trim()))] : locations,
       location: (curated ? [...new Set(locations.map(location => location.trim()))] : locations).join(' / '),
+      category: typeof row.category === 'string' && row.category.trim() ? row.category.trim() : 'Other',
+      workModel: typeof row.flexibility === 'string' ? row.flexibility.trim() : '',
       date,
       recency: date || dateOnly(row.updatedAt),
       url: `${site}/jobs/search?jobId=${encodeURIComponent(id)}`,
@@ -158,26 +161,45 @@ const fingerprintBytes = Buffer.byteLength(readmeFingerprint('0'.repeat(64)));
 const truncationNoteBytes = 256;
 const readmeLogo = 'https://raw.githubusercontent.com/verticeshq/india-internships/main/board-assets/vertices-logo.svg';
 const readmeCount = new Intl.NumberFormat('en-US');
-const readmeDate = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-});
 
-function renderReadme(config, jobs, pages, slug) {
-  const knownDates = jobs.some(job => job.date);
-  const columns = knownDates
-    ? '| Job title | Company | Location | Date | Open |\n| --- | --- | --- | ---: | :---: |\n'
-    : '| Job title | Company | Location | Open |\n| --- | --- | --- | :---: |\n';
+const workModels = new Map([
+  ['remote', '🏠 Remote'], ['hybrid', '🔀 Hybrid'], ['on-site', '🏢 On-site'], ['onsite', '🏢 On-site'], ['flexible', '🔀 Flexible'],
+]);
+const readmeDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const openCategories = 6;
+const topCompanies = 10;
+
+function categoryOrder(jobs) {
+  const groups = new Map();
+  for (const job of jobs) {
+    const key = job.category ?? 'Other';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(job);
+  }
+  // Largest categories first; "Other" always last.
+  return [...groups].sort(([a, x], [b, y]) =>
+    (a === 'Other') - (b === 'Other') || y.length - x.length || a.localeCompare(b));
+}
+
+function renderReadme(config, jobs, pages, slug, now = new Date()) {
+  const yesterday = new Date(now.getTime() - 864e5).toISOString().slice(0, 10);
+  const fresh = job => job.date >= yesterday;
   const intro = config.type === 'internship'
-    ? 'Browse internships and co-ops for students and recent graduates.'
-    : 'Browse openings for recent graduates and people starting their careers.';
+    ? 'Internships and co-ops for students and recent graduates.'
+    : 'Openings for recent graduates and people starting their careers.';
   const related = boards.filter(board => board.slug !== slug)
     .map(board => `[${board.label}](https://github.com/verticeshq/${board.slug})`).join(' · ');
-  const openingCount = `${readmeCount.format(jobs.length)} ${jobs.length === 1 ? 'opening' : 'openings'}`;
+  const countOf = count => `${readmeCount.format(count)} ${count === 1 ? 'opening' : 'openings'}`;
+  const companyCount = new Set(jobs.map(job => job.company).filter(Boolean)).size;
+  const newCount = jobs.filter(fresh).length;
+  const part = value => encodeURIComponent(String(value).replaceAll('-', '--')).replaceAll('%20', '_');
+  const badge = (label, value, color) => `![${label}](https://img.shields.io/badge/${part(label)}-${part(value)}-${color})`;
   const heading = [
     `[![Vertices](${readmeLogo})](${track(site, config, 'readme')})`, '',
     `# ${config.title}`, '',
     intro, '',
-    `**${openingCount} in the latest refresh** · Updates every hour`, '',
+    [badge('Openings', readmeCount.format(jobs.length), '2563eb'), badge('New in 24h', readmeCount.format(newCount), '16a34a'),
+      badge('Companies', readmeCount.format(companyCount), '7c3aed'), badge('Updated', 'hourly', '475569')].join(' '), '',
     `[Browse the job board](${pages}) · [Explore on Vertices](${track(config.destination, config, 'readme')}) · [Connect your AI](${track(`${site}/agent#connect`, config, 'readme')})`, '',
     `**More boards** · ${related}`, '',
   ].join('\n') + '\n';
@@ -185,36 +207,58 @@ function renderReadme(config, jobs, pages, slug) {
   if (!jobs.length)
     return { readme: heading + 'No matching listings in the latest refresh.\n', olderCount: 0 };
 
-  const latest = '## Latest listings\n\n' + columns;
-  const older = '\n## Older listings\n\n' + columns;
-  const lines = [heading, latest];
-  let bytes = Buffer.byteLength(heading + latest) + fingerprintBytes + truncationNoteBytes;
-  let olderCount = 0;
-  let shown = 0;
+  const place = job => {
+    const list = (job.locationList?.length ? job.locationList : [job.location])
+      .map(name => config.country === 'US' ? name.replace(/, United States$/, '') : name);
+    return list.slice(0, 2).join(' / ') + (list.length > 2 ? ` +${list.length - 2} more` : '');
+  };
+  const rowOf = job => {
+    const posted = job.date
+      ? (fresh(job) ? '🆕 ' : '') + readmeDay.format(new Date(job.date)).replaceAll(' ', ' ')
+      : '—';
+    const model = workModels.get((job.workModel ?? '').toLowerCase()) ?? '—';
+    return `| ${md(job.company || '—')} | **${md(job.title)}** | ${md(place(job))} | ${model} | ${posted} | [Apply ↗](${track(job.url, config, 'readme')}) |\n`;
+  };
+  const tableHead = '| Company | Role | Location | Work model | Posted | Apply |\n| --- | --- | --- | --- | ---: | :---: |\n';
 
-  for (const [index, job] of jobs.entries()) {
-    const date = job.date ? readmeDate.format(new Date(job.date)).replaceAll(' ', '\u00a0') : '—';
-    const metadata = [md(job.company || '—'), md(job.location), ...(knownDates ? [date] : [])];
-    const row = `| **${md(job.title)}** | ${metadata.join(' | ')} | [View job ↗](${track(job.url, config, 'readme')}) |\n`;
-    const entry = index === pageLimit ? older + row : row;
-    const length = Buffer.byteLength(entry);
-    if (bytes + length > githubReadmeLimitBytes) break;
-    lines.push(entry);
-    bytes += length;
-    shown++;
-    if (index >= pageLimit) olderCount++;
+  const leaders = [...jobs.reduce((map, job) => map.set(job.company, (map.get(job.company) ?? 0) + 1), new Map())]
+    .filter(([company]) => company).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, topCompanies);
+  const leaderLines = leaders.length
+    ? '## Top hiring companies\n\n' + leaders.map(([company, count], i) => `${i + 1}. **${md(company)}** · ${countOf(count)}`).join('\n') + '\n\n'
+    : '';
+  // Keep the newest listings that fit under GitHub's README limit, then group them by category.
+  const assemble = included => {
+    const groups = categoryOrder(included);
+    const directory = groups.map(([name, items]) => `**${md(name)}** ${items.length}`).join(' · ');
+    const lines = [heading, leaderLines, '## Browse by category\n\n' + directory + '\n\n'];
+    for (const [index, [name, items]] of groups.entries()) {
+      lines.push(`<details${index < openCategories ? ' open' : ''}>\n<summary><h3>${html(name)} (${items.length})</h3></summary>\n\n${tableHead}`);
+      for (const job of items) lines.push(rowOf(job));
+      lines.push('\n</details>\n\n');
+    }
+    return lines.join('');
+  };
+  const budget = githubReadmeLimitBytes - fingerprintBytes - truncationNoteBytes;
+  let count = jobs.length;
+  let body = assemble(jobs);
+  while (Buffer.byteLength(body) > budget && count > 0) {
+    // Drop the oldest listings; step by the overage so large boards converge in a few passes.
+    const average = Buffer.byteLength(body) / count;
+    count = Math.max(0, count - Math.ceil((Buffer.byteLength(body) - budget) / average) - 1);
+    body = assemble(jobs.slice(0, count));
   }
+  const shown = count;
+  const bytes = Buffer.byteLength(body);
+  const lines = [body];
 
   // GitHub stops rendering a README past its size limit, so say so instead of dropping rows silently.
   if (shown < jobs.length) {
-    lines.push(`
-_Showing the newest ${readmeCount.format(shown)} of ${readmeCount.format(jobs.length)} listings; GitHub limits the README size._
-`);
+    lines.push(`_Showing the newest ${readmeCount.format(shown)} of ${readmeCount.format(jobs.length)} listings; GitHub limits the README size. See the [job board](${pages}) for more._\n`);
     console.warn(`README truncated: ${shown} of ${jobs.length} listings fit within ${githubReadmeLimitBytes} bytes.`);
   } else if (bytes > githubReadmeLimitBytes * 0.9) {
     console.warn(`README is at ${Math.round(100 * bytes / githubReadmeLimitBytes)}% of the ${githubReadmeLimitBytes} byte limit.`);
   }
-  return { readme: lines.join(''), olderCount };
+  return { readme: lines.join(''), olderCount: Math.max(0, shown - pageLimit) };
 }
 
 export function render(config, jobs, repository) {
@@ -226,7 +270,7 @@ export function render(config, jobs, repository) {
     config, jobs: jobs.slice(0, pageLimit), repository, pageUrl: pages,
     totalCount: jobs.length,
     olderCount,
-    readmeUrl: olderCount ? readmeUrl + '#older-listings' : readmeUrl,
+    readmeUrl: olderCount ? readmeUrl + '#browse-by-category' : readmeUrl,
     homeUrl: track(site, config, 'pages'),
     browseUrl: track(config.destination, config, 'pages'),
     resumeUrl: track(`${site}/resume`, config, 'pages'),
