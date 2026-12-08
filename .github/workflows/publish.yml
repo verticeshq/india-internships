@@ -13,7 +13,9 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+    env:
+      PAGES_ARTIFACT: pages-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - name: Check out the shared generator
@@ -48,10 +50,20 @@ jobs:
         if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         with:
           path: dist
+          name: ${{ env.PAGES_ARTIFACT }}
       - name: Deploy the board
         if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
+      - name: Retry the Pages deployment
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
       - name: Update the README
         if: steps.changes.outputs.changed == 'true'
         run: |
