@@ -130,7 +130,9 @@ export function render(config, jobs, repository) {
   ].join('\n');
   const page = renderBoardPage({
     config, jobs, repository, pageUrl: pages,
+    homeUrl: track(site, config, 'pages'),
     browseUrl: track(config.destination, config, 'pages'),
+    resumeUrl: track(`${site}/resume`, config, 'pages'),
     jobUrl: job => track(job.url, config, 'pages'),
   });
   return { readme, page };
@@ -144,9 +146,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const rows = fixture ? JSON.parse(await readFile(fixture, 'utf8')) : await getJobs(config);
   const jobs = selectJobs(rows, config);
   const { readme, page } = render(config, jobs, repository);
+  const filenames = ['vertices-logo.svg', 'vertices-logo-white.svg'];
+  const logos = await Promise.all(filenames.map(filename => readFile(new URL(`./board-assets/${filename}`, import.meta.url))));
   await mkdir('dist', { recursive: true });
-  await writeFile('dist/index.html', page);
-  const fingerprint = createHash('sha256').update(page).digest('hex');
+  await Promise.all([
+    writeFile('dist/index.html', page),
+    ...filenames.map((filename, index) => writeFile(`dist/${filename}`, logos[index])),
+  ]);
+  const hash = createHash('sha256').update(page);
+  for (const logo of logos) hash.update(logo);
+  const fingerprint = hash.digest('hex');
   await writeFile('README.md', readme + `\n<!-- Pages build: ${fingerprint} -->\n`);
   console.log(`Generated both boards with ${jobs.length} eligible listings.`);
 }

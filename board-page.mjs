@@ -29,7 +29,7 @@ function renderCard(job, url) {
   </li>`;
 }
 
-export function renderBoardPage({ config, jobs, repository, pageUrl, browseUrl, jobUrl }) {
+export function renderBoardPage({ config, jobs, repository, pageUrl, homeUrl, browseUrl, resumeUrl, jobUrl }) {
   const [, slug] = repository.split('/');
   const title = escapeHtml(config.title);
   const market = config.country === 'IN' ? 'India' : 'the US';
@@ -43,16 +43,15 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, browseUrl, 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191936">
   <title>${title} | Vertices</title>
   <meta name="description" content="Browse ${title} on the Vertices job board. Search listings by role, company, or location.">
   <link rel="canonical" href="${escapeHtml(pageUrl)}">
   <style>${styles}</style>
 </head>
-<body class="${config.country === 'US' ? 'us' : 'india'}">
+<body class="theme-${escapeHtml(slug)}" id="top">
   <a class="skip" href="#openings">Skip to openings</a>
   <header class="top wrap">
-    <a class="brand" href="${escapeHtml(browseUrl)}"><span class="brand-mark" aria-hidden="true"></span>Vertices</a>
+    <a class="brand" href="${escapeHtml(homeUrl)}"><img src="vertices-logo.svg" alt="Vertices" width="163" height="44"></a>
     <a class="repo-link" href="https://github.com/${escapeHtml(repository)}">GitHub <span aria-hidden="true">↗</span></a>
   </header>
   <main class="wrap">
@@ -88,7 +87,26 @@ export function renderBoardPage({ config, jobs, repository, pageUrl, browseUrl, 
       <ul id="listings" class="listings" role="list">${cards}</ul>
     </section>
   </main>
-  <footer class="wrap"><a href="${escapeHtml(browseUrl)}">Explore more jobs on Vertices <span aria-hidden="true">↗</span></a></footer>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand" href="${escapeHtml(homeUrl)}"><img src="vertices-logo-white.svg" alt="Vertices" width="163" height="44"></a>
+        <nav class="footer-links" aria-label="Explore Vertices">
+          <a href="${escapeHtml(browseUrl)}">Browse more jobs</a>
+          <a href="${escapeHtml(resumeUrl)}">Free resume builder</a>
+          <a href="https://github.com/${escapeHtml(repository)}">GitHub repository</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© Vertices Labs Private Limited</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://www.verticeshq.com/privacy-policy">Privacy</a>
+          <a href="https://www.verticeshq.com/terms-of-use">Terms</a>
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
   ${jobs.length ? `<script>${searchScript}</script>` : ''}
 </body>
 </html>
@@ -133,7 +151,9 @@ const styles = `
 :root{color-scheme:light;--paper:#f7f5ee;--ink:#191936;--muted:#52526b;--line:#dcd8cc;--canvas:#fffefa;--accent:#d8f87a;--soft:#eef7d1;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper)}
-.us{--accent:#99e8ff;--soft:#e0f7fe}
+.theme-india-entry-level-jobs{--paper:#fbf5ee;--ink:#342036;--accent:#ffbd91;--soft:#ffe9dd}
+.theme-us-internships{--paper:#f0f7f8;--ink:#102d43;--accent:#99e8ff;--soft:#def6fc}
+.theme-us-new-grad-jobs{--paper:#f8f3fa;--ink:#30204f;--accent:#dfc2ff;--soft:#efe2ff}
 [hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid #6455ef;outline-offset:4px}
@@ -141,8 +161,8 @@ a{color:inherit;text-decoration:none}
 .skip{position:absolute;top:.5rem;left:.75rem;z-index:10;padding:.65rem .9rem;background:var(--ink);color:white;transform:translateY(-160%)}
 .skip:focus{transform:none}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:5rem;gap:1rem}
-.brand{display:inline-flex;align-items:center;gap:.65rem;font-size:1.4rem;font-weight:800;letter-spacing:-.05em}
-.brand-mark{width:1.25rem;height:1.25rem;background:var(--ink);clip-path:polygon(0 12%,26% 12%,50% 61%,74% 12%,100% 12%,61% 96%,39% 96%)}
+.brand{display:inline-flex;align-items:center;flex-shrink:0}
+.brand img{display:block;width:8.4rem;height:auto}
 .repo-link{padding:.48rem .8rem;border:1px solid var(--line);border-radius:.5rem;font-size:.875rem;font-weight:650}
 .repo-link:hover,.boards a:hover{border-color:var(--ink)}
 .hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(15rem,1fr);min-height:22rem;border-radius:1.55rem;overflow:hidden;background:var(--ink);color:#fff}
@@ -189,8 +209,13 @@ button:hover{border-color:var(--ink)}
 .arrow{margin-left:auto;color:var(--ink);font-size:1.12rem}
 time{white-space:nowrap}
 .empty{margin:0;padding:1.4rem;border:1px dashed #aaa7b8;border-radius:.7rem}
-footer{padding:1.25rem 0 2rem;color:var(--muted);font-size:.875rem}
-footer a{text-decoration:underline;text-underline-offset:.2em}
+.footer{margin-top:2.6rem;padding:2.15rem 0 1.35rem;background:var(--ink);color:white;border-top:.3rem solid var(--accent)}
+.footer-main,.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem}
+.footer-main{padding-bottom:1.45rem}
+.footer-bottom{padding-top:1rem;border-top:1px solid #ffffff40;color:#eeedf4;font-size:.82rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:.55rem 1.15rem;font-size:.875rem}
+.footer-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.footer a:focus-visible{outline-color:var(--accent)}
 @media(max-width:44rem){
   .wrap{width:calc(100% - 2rem)}
   .hero{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -200,5 +225,7 @@ footer a{text-decoration:underline;text-underline-offset:.2em}
   .diagram{inset:-4rem -1rem 0 0}
   .results-header{align-items:flex-start;flex-direction:column}
   .listings{grid-template-columns:minmax(0,1fr)}
+  .footer-main,.footer-bottom{flex-direction:column;align-items:flex-start}
+  .footer{margin-top:1.8rem;padding-top:1.55rem}
 }
 `;

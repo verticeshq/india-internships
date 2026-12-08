@@ -9,6 +9,8 @@ on:
     paths:
       - board.json
       - publish.mjs
+      - board-page.mjs
+      - 'board-assets/**'
       - '.github/workflows/**'
 
 concurrency:
