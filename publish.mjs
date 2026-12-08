@@ -164,12 +164,15 @@ const readmeFingerprint = hash => `\n<!-- Pages build: ${hash} -->\n`;
 const fingerprintBytes = Buffer.byteLength(readmeFingerprint('0'.repeat(64)));
 const readmeLogo = 'https://raw.githubusercontent.com/verticeshq/india-internships/main/board-assets/vertices-logo.svg';
 const readmeCount = new Intl.NumberFormat('en-US');
+const readmeDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
 
 function renderReadme(config, jobs, pages, slug) {
   const knownDates = jobs.some(job => job.date);
   const columns = knownDates
-    ? '| Role | Company | Location | Posted |\n| --- | --- | --- | --- |\n'
-    : '| Role | Company | Location |\n| --- | --- | --- |\n';
+    ? '| Job title | Company | Location | Date | Open |\n| --- | --- | --- | ---: | :---: |\n'
+    : '| Job title | Company | Location | Open |\n| --- | --- | --- | :---: |\n';
   const intro = config.type === 'internship'
     ? 'Browse internships and co-ops for students and recent graduates.'
     : 'Browse openings for recent graduates and people starting their careers.';
@@ -195,7 +198,9 @@ function renderReadme(config, jobs, pages, slug) {
   let olderCount = 0;
 
   for (const [index, job] of jobs.entries()) {
-    const row = `| [${md(job.title)}](${track(job.url, config, 'readme')}) | ${md(job.company || '—')} | ${md(job.location)} |${knownDates ? ` ${job.date || '—'} |` : ''}\n`;
+    const date = job.date ? readmeDate.format(new Date(job.date)).replaceAll(' ', '\u00a0') : '—';
+    const metadata = [md(job.company || '—'), md(job.location), ...(knownDates ? [date] : [])];
+    const row = `| **${md(job.title)}** | ${metadata.join(' | ')} | [View job ↗](${track(job.url, config, 'readme')}) |\n`;
     const entry = index === pageLimit ? older + row : row;
     const length = Buffer.byteLength(entry);
     if (bytes + length > githubReadmeLimitBytes) break;
