@@ -36,23 +36,16 @@ function renderCard(job, url) {
 }
 
 export function renderBoardPage({
-  config, jobs, repository, pageUrl, totalCount, olderCount, readmeUrl,
+  config, jobs, repository, pageUrl, hasOlderJobs, readmeUrl,
   homeUrl, browseUrl, resumeUrl, agentGuideUrl, jobUrl,
 }) {
   const [, slug] = repository.split('/');
   const title = escapeHtml(config.title);
   const market = config.country === 'IN' ? 'India' : 'the US';
   const role = config.type === 'internship' ? 'Internships' : config.country === 'IN' ? 'Entry-level jobs' : 'New-grad jobs';
-  const companies = new Set(jobs.map(job => job.company.trim().toLowerCase()).filter(Boolean)).size;
   const cards = jobs.map(job => renderCard(job, jobUrl(job))).join('\n');
   const nav = boards.map(board => `<a href="https://verticeshq.github.io/${board.slug}/"${board.slug === slug ? ' aria-current="page"' : ''}>${board.label}</a>`).join('\n');
-  const count = new Intl.NumberFormat('en-US');
-  const total = totalCount > jobs.length
-    ? `Showing the latest ${count.format(jobs.length)} of ${count.format(totalCount)} openings`
-    : `${jobs.length} ${jobs.length === 1 ? 'opening' : 'openings'}`;
-  const olderLabel = olderCount
-    ? `Browse ${count.format(olderCount)} older ${olderCount === 1 ? 'listing' : 'listings'} in the README`
-    : 'View the README';
+  const olderLabel = hasOlderJobs ? 'Browse older listings in the README' : 'View the README';
   const prompt = `Find ${role.toLowerCase()} in ${market}. Compare locations and experience requirements, and include Vertices links.`;
   return `<!doctype html>
 <html lang="en">
@@ -79,12 +72,8 @@ export function renderBoardPage({
           <a class="agent-jump" href="#connect-ai">Connect your AI <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="summary">
-        <div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="summary-inner">
-          <span class="total-number">${jobs.length}</span>
-          <span>${totalCount > jobs.length ? 'latest openings' : jobs.length === 1 ? 'opening' : 'openings'}${companies ? ` from ${companies} ${companies === 1 ? 'company' : 'companies'}` : ''}</span>
-        </div>
+      <div class="hero-artwork" aria-hidden="true">
+        <div class="diagram"><i></i><i></i><i></i></div>
       </div>
     </section>
     <nav class="boards" aria-label="Early-career job boards">${nav}</nav>
@@ -92,17 +81,18 @@ export function renderBoardPage({
       <div class="results-header">
         <div>
           <h2 id="openings" tabindex="-1">Open roles</h2>
-          <p id="result-count" role="status">${total} · Refreshes every hour</p>
+          <p class="refresh-note">Scheduled to refresh hourly</p>
           <a class="readme-link" href="${escapeHtml(readmeUrl)}">${olderLabel} <span aria-hidden="true">↗</span></a>
         </div>
         ${jobs.length ? `<div class="search" hidden>
-          <label for="query">${totalCount > jobs.length ? `Search the latest ${count.format(jobs.length)} openings` : 'Search openings'}</label>
+          <label for="query">Search latest openings</label>
           <div class="search-input">
             <input id="query" type="search" placeholder="Role, company, or location" autocomplete="off" aria-controls="listings">
             <button type="button" id="clear-search" hidden>Clear</button>
           </div>
         </div>` : ''}
       </div>
+      <p id="search-status" class="sr-only" role="status"></p>
       <div class="empty" id="empty-results"${jobs.length ? ' hidden' : ''}>
         <p>${jobs.length ? 'No matches in these listings.' : 'No openings in the latest refresh.'}</p>
         <a class="readme-link" href="${escapeHtml(browseUrl)}">Search all jobs on Vertices <span aria-hidden="true">↗</span></a>
@@ -161,25 +151,25 @@ const clientScript = `
 const field = document.getElementById('query');
 if (field) {
 const clear = document.getElementById('clear-search');
-const count = document.getElementById('result-count');
+const status = document.getElementById('search-status');
 const empty = document.getElementById('empty-results');
-const defaultStatus = count.textContent;
 const listings = Array.from(document.querySelectorAll('.listing'), item => ({
   item, text: item.textContent.toLowerCase(),
 }));
 
 function filter() {
-  const terms = field.value.toLowerCase().trim().split(/\\s+/).filter(Boolean);
-  let visible = 0;
+  const query = field.value.trim();
+  const terms = query.toLowerCase().split(/\\s+/).filter(Boolean);
+  let hasMatches = false;
   for (const { item, text } of listings) {
     item.hidden = !terms.every(term => text.includes(term));
-    if (!item.hidden) visible++;
+    hasMatches ||= !item.hidden;
   }
   clear.hidden = !field.value;
-  empty.hidden = visible > 0;
-  count.textContent = terms.length
-    ? visible + (visible === 1 ? ' matching opening' : ' matching openings')
-    : defaultStatus;
+  empty.hidden = hasMatches;
+  status.textContent = !query
+    ? ''
+    : (hasMatches ? 'Showing matches for “' : 'No matches for “') + query + '”.';
 }
 
 field.closest('.search').hidden = false;
@@ -248,9 +238,7 @@ h1 em{display:block;color:var(--accent);font-family:Georgia,serif;font-weight:40
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.15rem}
 .agent-jump{color:white;font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:.27em}
 .agent-jump:hover{color:var(--accent)}
-.summary{position:relative;isolation:isolate;display:flex;align-items:flex-end;padding:2rem 2.3rem;background:var(--accent);color:var(--ink);overflow:hidden}
-.summary-inner{display:flex;flex-direction:column;line-height:1.35;font-weight:650}
-.total-number{font-size:clamp(3.1rem,6.5vw,6.25rem);font-weight:800;line-height:.96;letter-spacing:-.09em}
+.hero-artwork{position:relative;isolation:isolate;background:var(--accent);overflow:hidden}
 .diagram{position:absolute;inset:-3.5rem -4rem 2.3rem 0;z-index:-1;opacity:.23;transform:rotate(-12deg);pointer-events:none}
 .diagram i{position:absolute;width:11rem;height:11rem;border:.18rem solid var(--ink);border-radius:1.6rem;transform:rotate(45deg)}
 .diagram i:nth-child(1){top:0;right:2rem}
@@ -262,7 +250,7 @@ h1 em{display:block;color:var(--accent);font-family:Georgia,serif;font-weight:40
 .results{padding:2.7rem 0 1rem}
 .results-header{display:flex;align-items:end;justify-content:space-between;gap:1rem 1.5rem;margin-bottom:1.2rem}
 h2{margin:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;letter-spacing:-.07em}
-#result-count{margin:.4rem 0 0;color:var(--muted);font-size:.9rem}
+.refresh-note{margin:.4rem 0 0;color:var(--muted);font-size:.9rem}
 .readme-link{display:inline-block;margin-top:.45rem;font-size:.875rem;font-weight:650;text-decoration:underline;text-underline-offset:.22em}
 .search{width:min(100%,25rem)}
 .search label{display:block;margin-bottom:.34rem;font-size:.82rem;font-weight:700}
@@ -312,7 +300,7 @@ time{white-space:nowrap}
   .hero{grid-template-columns:minmax(0,1fr);min-height:0}
   .intro{padding:2.15rem 1.45rem}
   h1{margin-bottom:1.5rem}
-  .summary{min-height:8.5rem;padding:1.3rem 1.45rem}
+  .hero-artwork{min-height:8.5rem}
   .diagram{inset:-4rem -1rem 0 0}
   .results-header{align-items:flex-start;flex-direction:column}
   .listings,.agent{grid-template-columns:minmax(0,1fr)}

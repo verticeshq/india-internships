@@ -270,8 +270,7 @@ export function render(config, jobs, repository, now) {
   const readmeUrl = `https://github.com/${repository}/blob/main/README.md`;
   const page = renderBoardPage({
     config, jobs: jobs.slice(0, pageLimit), repository, pageUrl: pages,
-    totalCount: jobs.length,
-    olderCount,
+    hasOlderJobs: olderCount > 0,
     readmeUrl: olderCount ? readmeUrl + '#browse-by-category' : readmeUrl,
     homeUrl: track(site, config, 'pages'),
     browseUrl: track(config.destination, config, 'pages'),
