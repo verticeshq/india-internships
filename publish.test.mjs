@@ -217,12 +217,14 @@ test('date-only freshness uses today and yesterday in UTC and excludes future da
   assert.doesNotMatch(readme.split('\n').find(line => line.includes('Intern 3')), /🆕/);
 });
 
-test('Pages labels the 50-job search and links to the full board in the empty state', () => {
+test('Pages shows the latest listings and README link without inventory counts', () => {
   const config = { title: 'US internships', country: 'US', type: 'internship', destination: 'https://www.verticeshq.com/jobs/search' };
   const jobs = selectJobs(Array.from({ length: 51 }, (_, i) =>
     row(String(i), 'Intern ' + i, ['United States'])), config);
   const { page } = render(config, jobs, 'verticeshq/us-internships');
-  assert.match(page, /Search the latest 50 openings/);
+  assert.match(page, /Search latest openings/);
+  assert.match(page, /Browse older listings in the README/);
+  assert.doesNotMatch(page, /result-count|total-number|Showing the latest \d|\d+ older listings|\d+ openings/);
   assert.match(page, /No matches in these listings\./);
   assert.match(page, /Search all jobs on Vertices/);
   assert.equal((page.match(/class="listing"/g) ?? []).length, 50);
