@@ -4,7 +4,7 @@
 
 Internships and co-ops for students and recent graduates.
 
-![Openings](https://img.shields.io/badge/Openings-160-2563eb) ![Posted today or yesterday](https://img.shields.io/badge/Posted_today_or_yesterday-14-16a34a) ![Companies](https://img.shields.io/badge/Companies-106-7c3aed) ![Updated](https://img.shields.io/badge/Updated-hourly-475569)
+![Openings](https://img.shields.io/badge/Openings-161-2563eb) ![Posted today or yesterday](https://img.shields.io/badge/Posted_today_or_yesterday-15-16a34a) ![Companies](https://img.shields.io/badge/Companies-106-7c3aed) ![Updated](https://img.shields.io/badge/Updated-hourly-475569)
 
 [Browse the job board](https://verticeshq.github.io/india-internships/) · [Explore on Vertices](https://www.verticeshq.com/internship-jobs?utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) · [Connect your AI](https://www.verticeshq.com/agent?utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme#connect)
 
@@ -14,7 +14,7 @@ Internships and co-ops for students and recent graduates.
 
 | Jump to a category | | |
 | --- | --- | --- |
-| [Engineering - Software](#readme-category-engineering-software) · 27 | [Marketing and Communications](#readme-category-marketing-and-communications) · 21 | [Human Resources and Recruitment](#readme-category-human-resources-and-recruitment) · 15 |
+| [Engineering (Software)](#readme-category-engineering-software) · 28 | [Marketing and Communications](#readme-category-marketing-and-communications) · 21 | [Human Resources and Recruitment](#readme-category-human-resources-and-recruitment) · 15 |
 | [Business Development](#readme-category-business-development) · 9 | [Art and Creative](#readme-category-art-and-creative) · 6 | [Design (UI/UX/Graphic)](#readme-category-design-ui-ux-graphic) · 6 |
 | [Product Management](#readme-category-product-management) · 6 | [Sales and Business Growth](#readme-category-sales-and-business-growth) · 6 | [Data and Analytics](#readme-category-data-and-analytics) · 5 |
 | [Legal, Risk and Compliance](#readme-category-legal-risk-and-compliance) · 4 | [Security (IT/Physical)](#readme-category-security-it-physical) · 4 | [Administrative and Office Support](#readme-category-administrative-and-office-support) · 3 |
@@ -31,12 +31,13 @@ Internships and co-ops for students and recent graduates.
 
 <a name="readme-category-engineering-software"></a>
 
-### Engineering - Software
+### Engineering (Software)
 
-27 listings · [Back to categories ↑](#browse-by-category)
+28 listings · [Back to categories ↑](#browse-by-category)
 
 | Company | Role | Location | Work model | Posted | Apply |
 | --- | --- | --- | --- | ---: | :---: |
+| Jones Lang LaSalle (JLL) | **Intern - Tech &amp; AI Automation** | Gurugram | 🏢 On-site | 🆕 25 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=5581298530&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
 | testsigma | **Graduate Trainee - Solution Engineering** | Bengaluru | 🏢 On-site | 🆕 24 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=6155933707&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
 | hpe | **External Intern** | Bengaluru | 🏠 Remote | 🆕 24 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=7548985173&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
 | TheCodersHub | **Java Spring Boot Developer Intern (Unpaid)** | India | 🏠 Remote | 22 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3132577460&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
@@ -550,4 +551,4 @@ Internships and co-ops for students and recent graduates.
 | Salesforce | **Summer 2027 Intern- Technical Support** | Bengaluru | — | 23 Dec | [Apply ↗](https://www.verticeshq.com/jobs/search?jobId=3274905641&utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) |
 
 
-<!-- Pages build: 9d9ca06ae6374a8e9b6c977810bdcdc00d84abf55718f90eda95369bcd837aa9 -->
+<!-- Pages build: e3ee5a58e4081c9f3f72cad98f905807c759973b2ad699259f6df2e3fdbe9f29 -->
