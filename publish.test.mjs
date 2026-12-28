@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getJobs, render, selectJobs } from './publish.mjs';
+import { getBoardSource, getJobs, render, selectJobs } from './publish.mjs';
 
 const us = type => ({ country: 'US', type });
 const india = type => ({ country: 'IN', type });
@@ -213,7 +213,9 @@ test('date-only freshness uses today and yesterday in UTC and excludes future da
     row(String(i), 'Intern ' + i, ['United States'], { publishedDate })), config);
   const { readme } = render(config, jobs, 'verticeshq/us-internships', new Date('2026-12-08T12:00:00Z'));
   assert.match(readme, /Posted_today_or_yesterday-2-/);
-  assert.equal((readme.match(/🆕/g) ?? []).length, 2);
+  // Fresh jobs appear in the latest preview and again within their category.
+  assert.equal((readme.split('## Browse by category')[0].match(/🆕/g) ?? []).length, 2);
+  assert.equal((readme.split('## Browse by category')[1].match(/🆕/g) ?? []).length, 2);
   assert.doesNotMatch(readme.split('\n').find(line => line.includes('Intern 3')), /🆕/);
 });
 
@@ -228,4 +230,64 @@ test('Pages shows the latest listings and README link without inventory counts',
   assert.match(page, /No matches in these listings\./);
   assert.match(page, /Search all jobs on Vertices/);
   assert.equal((page.match(/class="listing"/g) ?? []).length, 50);
+});
+
+
+test('latest jobs preview shows the newest 50 across categories, not just the biggest category', () => {
+  const config = { title: 'US internships', country: 'US', type: 'internship', destination: 'https://www.verticeshq.com/jobs/search' };
+  const rows = Array.from({ length: 52 }, (_, i) =>
+    row(String(i), 'Intern ' + i, ['United States'], { category: i === 51 ? 'Small category' : 'Large category', publishedDate: i === 51 ? '2026-12-08' : '2026-12-01' }));
+  const jobs = selectJobs(rows, config);
+  const { readme } = render(config, jobs, 'verticeshq/us-internships', new Date('2026-12-08T12:00:00Z'));
+  const [preview, categories] = readme.split('## Browse by category');
+  const ids = text => [...text.matchAll(/jobId=([\w-]+)/g)].map(match => match[1]);
+  assert.match(preview, /## Latest Jobs/);
+  assert.deepEqual(ids(preview), jobs.slice(0, 50).map(job => job.id));
+  assert.equal(ids(preview)[0], '51');
+  assert.equal(new Set(ids(categories)).size, 52);
+  assert.match(categories, /### Small category/);
+  assert.match(preview, /Updated-every_3_hours-/);
+  assert.doesNotMatch(readme, /Updated-hourly/);
+});
+
+test('India internship README displays the real timestamps of both source feeds', async () => {
+  const config = { ...india('internship'), title: 'India internships', destination: 'https://www.verticeshq.com/internship-jobs' };
+  const mock = mockFeeds({
+    internship: { lastUpdated: '2026-12-28T11:00:02.510482113Z', jobs: [inRow('1', 'Software Intern', [['Pune', 'IN']])] },
+    'entry-level': { lastUpdated: '2026-12-28T07:59:54Z', jobs: [inRow('2', 'SDE Internship', [['India', 'IN']])] },
+  });
+  try {
+    const { rows, feeds } = await getBoardSource(config);
+    assert.equal(rows.length, 2);
+    const { readme } = render(config, selectJobs(rows, config), 'verticeshq/india-internships', new Date('2026-12-28T12:00:00Z'), feeds);
+    assert.match(readme, /Feed last refreshed:\*\* Internships: 2026-12-28 11:00 UTC · Entry-level: 2026-12-28 07:59 UTC/);
+  } finally { mock.restore(); }
+});
+
+test('single-source README uses source refresh timestamp, and missing or invalid timestamps are honestly labeled', async () => {
+  const config = { ...us('entry-level'), title: 'US new-grad', destination: 'https://www.verticeshq.com/jobs/search' };
+  for (const lastUpdated of ['2026-12-28T16:30:04+05:30', undefined, 'bad timestamp']) {
+    const mock = mockFeeds({
+      'entry-level?countryCode=US': { lastUpdated, jobs: [row('1', 'Engineer', ['United States'])] },
+    });
+    try {
+      const { rows, feeds } = await getBoardSource(config);
+      const { readme } = render(config, selectJobs(rows, config), 'verticeshq/us-new-grad-jobs', new Date('2026-12-28T12:00:00Z'), feeds);
+      assert.ok(readme.includes(lastUpdated?.includes('+05:30') ? 'Entry-level: 2026-12-28 11:00 UTC' : 'Entry-level: unavailable'));
+    } finally { mock.restore(); }
+  }
+});
+
+test('latest job preview excludes undated and future-dated rows without removing them from categories', () => {
+  const config = { ...us('internship'), title: 'US internships', destination: 'https://www.verticeshq.com/jobs/search' };
+  const jobs = selectJobs([
+    row('1', 'Intern', ['United States'], { publishedDate: '2026-12-29' }),
+    row('2', 'Intern', ['United States'], { publishedDate: '2026-12-28' }),
+    row('3', 'Intern', ['United States'], { publishedDate: null }),
+  ], config);
+  const { readme } = render(config, jobs, 'verticeshq/us-internships', new Date('2026-12-28T12:00:00Z'));
+  const [preview, categories] = readme.split('## Browse by category');
+  assert.match(preview, /jobId=2&/);
+  assert.doesNotMatch(preview, /jobId=[13]&/);
+  assert.equal((categories.match(/jobId=/g) ?? []).length, 3);
 });
