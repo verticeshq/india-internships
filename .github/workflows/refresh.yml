@@ -3,7 +3,8 @@ name: Refresh job board
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    # Publish 30 minutes after the Core API's three-hourly UTC feed refresh.
+    - cron: '30 2,5,8,11,14,17,20,23 * * *'
   push:
     branches: [main]
     paths:
