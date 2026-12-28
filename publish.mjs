@@ -6,6 +6,7 @@ import { boards, escapeHtml as html, renderBoardPage } from './board-page.mjs';
 const api = 'https://api.verticeshq.com';
 const site = 'https://www.verticeshq.com';
 const pageLimit = 50;
+const latestReadmeLimit = 50;
 const githubReadmeLimitBytes = 500 * 1024;
 
 // The legacy curated feed includes company names without domains.
@@ -136,22 +137,36 @@ async function getJson(url, options) {
 async function getFeed(type, query) {
   const result = await getJson(`${api}/v1/jobs/${type}${query}`);
   if (!Array.isArray(result?.jobs) || !result.jobs.length) throw new Error('Curated feed returned no source rows.');
-  return result.jobs;
+  return result;
 }
 
-export async function getJobs(config) {
-  if (config.country === 'US') return getFeed(config.type, '?countryCode=US');
+function feedRefresh(type, result) {
+  // Never substitute the workflow clock for the actual source timestamp.
+  const value = result.lastUpdated;
+  const date = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(value)
+    ? new Date(value) : null;
+  return { type, lastUpdated: date && !Number.isNaN(date.getTime()) ? date.toISOString() : null };
+}
 
-  const rows = await getFeed(config.type, '');
+export async function getBoardSource(config) {
+  const primary = await getFeed(config.type, config.country === 'US' ? '?countryCode=US' : '');
+  const rows = [...primary.jobs];
+  const feeds = [feedRefresh(config.type, primary)];
+  if (config.country === 'US') return { rows, feeds };
   // Failing here keeps the last published board instead of publishing an empty one.
   if (!rows.some(row => Array.isArray(row.locationCountries)))
     throw new Error('The India feed has no country data yet; deploy the Jobs API change first.');
   if (config.type === 'internship') {
     // Some internships are classified as entry-level by the API; the title decides which board they belong to.
     const entryLevel = await getFeed('entry-level', '');
-    rows.push(...entryLevel.map(row => ({ ...row, feed: 'entry-level' })));
+    rows.push(...entryLevel.jobs.map(row => ({ ...row, feed: 'entry-level' })));
+    feeds.push(feedRefresh('entry-level', entryLevel));
   }
-  return rows;
+  return { rows, feeds };
+}
+
+export async function getJobs(config) {
+  return (await getBoardSource(config)).rows;
 }
 
 const md = value => html(value).replace(/[\\|\x5b\x5d`*_]/g, '\\$&').replace(/\s+/g, ' ');
@@ -183,7 +198,7 @@ function categoryOrder(jobs) {
     (x.key === 'other') - (y.key === 'other') || y.items.length - x.items.length || x.name.localeCompare(y.name));
 }
 
-function renderReadme(config, jobs, pages, slug, now = new Date()) {
+function renderReadme(config, jobs, pages, slug, now = new Date(), feeds = []) {
   const yesterday = new Date(now.getTime() - 864e5).toISOString().slice(0, 10);
   const today = now.toISOString().slice(0, 10);
   const fresh = job => job.date >= yesterday && job.date <= today;
@@ -192,6 +207,11 @@ function renderReadme(config, jobs, pages, slug, now = new Date()) {
     : 'Openings for recent graduates and people starting their careers.';
   const related = boards.filter(board => board.slug !== slug)
     .map(board => `[${board.label}](https://github.com/verticeshq/${board.slug})`).join(' · ');
+  const refreshLabel = ({ type, lastUpdated }) => {
+    const name = type === 'internship' ? 'Internships' : 'Entry-level';
+    return name + ': ' + (lastUpdated ? lastUpdated.slice(0, 16).replace('T', ' ') + ' UTC' : 'unavailable');
+  };
+  const refreshText = feeds.length ? feeds.map(refreshLabel).join(' · ') : 'unavailable';
   const companyCount = new Set(jobs.map(job => job.company).filter(Boolean)).size;
   const newCount = jobs.filter(fresh).length;
   const part = value => encodeURIComponent(String(value).replaceAll('-', '--')).replaceAll('%20', '_');
@@ -201,7 +221,8 @@ function renderReadme(config, jobs, pages, slug, now = new Date()) {
     `# ${config.title}`, '',
     intro, '',
     [badge('Openings', readmeCount.format(jobs.length), '2563eb'), badge('Posted today or yesterday', readmeCount.format(newCount), '16a34a'),
-      badge('Companies', readmeCount.format(companyCount), '7c3aed'), badge('Updated', 'hourly', '475569')].join(' '), '',
+      badge('Companies', readmeCount.format(companyCount), '7c3aed'), badge('Updated', 'every 3 hours', '475569')].join(' '), '',
+    `**Feed last refreshed:** ${refreshText}`, '',
     `[Browse the job board](${pages}) · [Explore on Vertices](${track(config.destination, config, 'readme')}) · [Connect your AI](${track(`${site}/agent#connect`, config, 'readme')})`, '',
     `**More boards** · ${related}`, '',
   ].join('\n') + '\n';
@@ -231,7 +252,15 @@ function renderReadme(config, jobs, pages, slug, now = new Date()) {
     while (cells.length % columnsPerRow) cells.push('');
     const directory = ['| Jump to a category | | |', '| --- | --- | --- |'];
     for (let i = 0; i < cells.length; i += columnsPerRow) directory.push(`| ${cells.slice(i, i + columnsPerRow).join(' | ')} |`);
-    const lines = [heading, '## Browse by category\n\n' + directory.join('\n') + '\n\n'];
+    // Repeat the newest dated jobs in a compact preview, while retaining the category index.
+    // Use only the retained rows so the preview and truncation counts stay consistent.
+    const latest = included.filter(job => job.date && job.date <= today)
+      .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
+      .slice(0, latestReadmeLimit);
+    const preview = latest.length
+      ? `Showing up to ${latestReadmeLimit} most recently posted jobs across all categories. These also appear in the category listings below.\n\n${tableHead}${latest.map(rowOf).join('')}\n`
+      : 'No jobs with a valid posting date are available.\n\n';
+    const lines = [heading, '## Latest Jobs\n\n' + preview, '## Browse by category\n\n' + directory.join('\n') + '\n\n'];
     for (const {name, items, anchor} of groups) {
       lines.push(`<a name="${anchor}"></a>\n\n### ${md(name)}\n\n${readmeCount.format(items.length)} ${items.length === 1 ? 'listing' : 'listings'} · [Back to categories ↑](#browse-by-category)\n\n${tableHead}`);
       for (const job of items) lines.push(rowOf(job));
@@ -263,10 +292,10 @@ function renderReadme(config, jobs, pages, slug, now = new Date()) {
   return { readme: body, olderCount: Math.max(0, shown - pageLimit) };
 }
 
-export function render(config, jobs, repository, now) {
+export function render(config, jobs, repository, now, feeds = []) {
   const [, slug] = repository.split('/');
   const pages = `https://verticeshq.github.io/${slug}/`;
-  const { readme, olderCount } = renderReadme(config, jobs, pages, slug, now);
+  const { readme, olderCount } = renderReadme(config, jobs, pages, slug, now, feeds);
   const readmeUrl = `https://github.com/${repository}/blob/main/README.md`;
   const page = renderBoardPage({
     config, jobs: jobs.slice(0, pageLimit), repository, pageUrl: pages,
@@ -286,9 +315,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!/^verticeshq\/[a-z-]+$/.test(repository ?? '')) throw new Error('Expected a Vertices job board repository.');
   const config = JSON.parse(await readFile('board.json', 'utf8'));
   const fixture = process.argv[2];
-  const rows = fixture ? JSON.parse(await readFile(fixture, 'utf8')) : await getJobs(config);
-  const jobs = selectJobs(rows, config);
-  const { readme, page } = render(config, jobs, repository);
+  const source = fixture ? { rows: JSON.parse(await readFile(fixture, 'utf8')), feeds: [] } : await getBoardSource(config);
+  const jobs = selectJobs(source.rows, config);
+  const { readme, page } = render(config, jobs, repository, undefined, source.feeds);
   const filenames = ['vertices-logo.svg', 'vertices-logo-white.svg'];
   const logos = await Promise.all(filenames.map(filename => readFile(new URL(`./board-assets/${filename}`, import.meta.url))));
   await mkdir('dist', { recursive: true });
