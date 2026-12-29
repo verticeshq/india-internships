@@ -6,7 +6,7 @@ Internships and co-ops for students and recent graduates.
 
 ![Openings](https://img.shields.io/badge/Openings-139-2563eb) ![Posted today or yesterday](https://img.shields.io/badge/Posted_today_or_yesterday-7-16a34a) ![Companies](https://img.shields.io/badge/Companies-96-7c3aed) ![Updated](https://img.shields.io/badge/Updated-every_3_hours-475569)
 
-**Feed last refreshed:** Internships: 2026-12-28 20:00 UTC · Entry-level: 2026-12-28 20:00 UTC
+**Feed last refreshed:** Internships: 2026-12-29 02:00 UTC · Entry-level: 2026-12-29 02:00 UTC
 
 [Browse the job board](https://verticeshq.github.io/india-internships/) · [Explore on Vertices](https://www.verticeshq.com/internship-jobs?utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme) · [Connect your AI](https://www.verticeshq.com/agent?utm_source=github&utm_medium=job_board&utm_campaign=in_internship&utm_content=readme#connect)
 
